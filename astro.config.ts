@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+  site: "https://skills.ronykax.com",
   prefetch: true,
   trailingSlash: "never",
   build: {
