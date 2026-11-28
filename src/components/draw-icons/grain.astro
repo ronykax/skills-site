@@ -1,0 +1,20 @@
+<svg
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 -z-10 size-full opacity-22"
+>
+  <filter id="grain">
+    <feTurbulence
+      baseFrequency="0.75"
+      numOctaves="3"
+      stitchTiles="stitch"
+      type="fractalNoise"
+    />
+    <feColorMatrix type="saturate" values="0" />
+    <feComponentTransfer>
+      <feFuncR intercept="-1" slope="3" type="linear" />
+      <feFuncG intercept="-1" slope="3" type="linear" />
+      <feFuncB intercept="-1" slope="3" type="linear" />
+    </feComponentTransfer>
+  </filter>
+  <rect filter="url(#grain)" height="100%" width="100%" />
+</svg>

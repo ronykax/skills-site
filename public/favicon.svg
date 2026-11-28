@@ -1,0 +1,16 @@
+<svg
+  shape-rendering="crispEdges"
+  viewBox="0 0 16 16"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>Agent Skills</title>
+  <path d="M0 0H14V1H15V2H16V16H0Z" fill="#0b1f4f" />
+  <path d="M1 1H13V2H14V3H15V15H1Z" fill="#2457c5" />
+  <path d="M1 1H13V2H2V15H1Z" fill="#3b6fe0" />
+  <rect fill="#d5dae2" height="5" width="8" x="4" y="1" />
+  <rect fill="#9aa3b2" height="1" width="8" x="4" y="5" />
+  <rect fill="#0b1f4f" height="3" width="2" x="9" y="2" />
+  <rect fill="#f4f1e8" height="6" width="10" x="3" y="9" />
+  <rect fill="#c9c3b3" height="1" width="8" x="4" y="11" />
+  <rect fill="#c9c3b3" height="1" width="8" x="4" y="13" />
+</svg>

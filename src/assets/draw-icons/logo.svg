@@ -1,0 +1,18 @@
+<svg
+  fill="none"
+  height="24"
+  viewBox="0 0 24 24"
+  width="24"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <title>draw-icons</title>
+  <clipPath id="logo-mark-shape">
+    <rect height="24" rx="7" width="24" />
+  </clipPath>
+  <g clip-path="url(#logo-mark-shape)">
+    <path d="M0 0h24v24H0z" fill="#3070ff" />
+    <path d="M0 24 12 12l12 12z" fill="#22bb6b" />
+    <path d="M24 0 12 12l12 12z" fill="#e5a500" />
+    <path d="M0 0h24L12 12z" fill="#ff4fa3" />
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+---
+import logoMark from "../../assets/draw-icons/logo.svg";
+import { HeartIcon, SlashIcon, StarIcon } from "./icons/ui-icons";
+
+const buttonClass =
+  "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-medium text-sm transition-colors";
+---
+
+<header class="relative z-10 flex h-20 items-center justify-between gap-4">
+  <div class="flex items-center gap-2.5">
+    <img
+      alt=""
+      class="size-6 shrink-0"
+      height={logoMark.height}
+      src={logoMark.src}
+      width={logoMark.width}
+    >
+    <nav
+      aria-label="Breadcrumb"
+      class="flex items-center gap-0 text-[17px] font-semibold tracking-tight whitespace-nowrap"
+    >
+      <a class="opacity-45 hover:underline max-sm:hidden" href="/">skills</a>
+      <SlashIcon aria-hidden className="size-4 max-sm:hidden" />
+      <span aria-current="page">draw-icons</span>
+    </nav>
+  </div>
+  <div class="flex items-center gap-2">
+    <a
+      href="https://github.com/ronykax/skills"
+      rel="noopener"
+      target="_blank"
+      class:list={[buttonClass, "bg-surface hover:bg-zinc-200"]}
+    >
+      <StarIcon aria-hidden className="size-4 scale-120" />
+      <span>Star<span class="max-sm:hidden"> on GitHub</span></span>
+    </a>
+    <a
+      href="https://github.com/sponsors/ronykax"
+      rel="noopener"
+      target="_blank"
+      class:list={[
+        buttonClass,
+        "bg-fuchsia-700 text-white hover:bg-fuchsia-800",
+      ]}
+    >
+      <HeartIcon aria-hidden className="size-4" />
+      Sponsor
+    </a>
+  </div>
+</header>

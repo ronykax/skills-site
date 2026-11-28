@@ -1,0 +1,63 @@
+---
+import { Font } from "astro:assets";
+import logoMark from "../assets/draw-icons/logo.svg";
+import Grain from "../components/draw-icons/grain.astro";
+import InstallCommand from "../components/draw-icons/install-command.astro";
+import Navbar from "../components/draw-icons/navbar.astro";
+import { SponsorNote } from "../components/draw-icons/sponsor-note";
+import { StyleShowcase } from "../components/draw-icons/style-showcase";
+import Base from "../layouts/base.astro";
+import "../styles/draw-icons.css";
+---
+
+<Base
+  description="An agent skill that draws custom icons for your product, in any style."
+  favicon={logoMark.src}
+  title="draw-icons"
+>
+  <Fragment slot="head">
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+    <Font cssVariable="--font-archivo" />
+  </Fragment>
+  <div
+    class="bg-background text-foreground isolate min-h-dvh font-sans antialiased scheme-light"
+  >
+    <Grain />
+    <div class="mx-auto flex min-h-dvh max-w-6xl flex-col px-6 sm:px-8">
+      <Navbar />
+      <main
+        class="grid flex-1 grid-cols-1 items-center gap-14 py-12 lg:-mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-10 lg:py-20"
+      >
+        <section class="flex flex-col gap-10">
+          <h1
+            class="text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.08] font-semibold tracking-[-0.04em]"
+          >
+            <span class="block">Icons that look</span>
+            <span class="block">like they belong</span>
+          </h1>
+          <p class="max-w-md text-lg leading-relaxed">
+            An{" "}
+            <a
+              class="underline decoration-dotted underline-offset-2 transition-[text-decoration-color] hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
+              href="https://agentskills.io/"
+              rel="nofollow noopener"
+              target="_blank"
+              >Agent Skill</a
+            >{" "}
+            that lets your agents create your app's entire icon set from a few
+            product-specific rules, matching its visual identity and aesthetic.
+          </p>
+          <div class="flex flex-col gap-4">
+            <InstallCommand />
+          </div>
+          <p class="-mb-9 text-sm opacity-50">
+            Run the same command again to update.
+          </p>
+          <SponsorNote client:load />
+        </section>
+        <StyleShowcase client:load />
+      </main>
+    </div>
+  </div>
+</Base>

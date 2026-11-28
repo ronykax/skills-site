@@ -1,0 +1,122 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/base.astro";
+import "../styles/home.css";
+
+const skills = (await getCollection("skills")).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name)
+);
+---
+
+<Base
+  description="Agent skills by Rony Kati."
+  favicon="/favicon.svg"
+  title="Agent Skills"
+>
+  <main class="mx-auto max-w-160 px-4 py-16">
+    <header class="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-[auto_1fr]">
+      <img
+        alt=""
+        class="h-12 w-auto justify-self-start [image-rendering:pixelated] sm:h-full sm:py-1"
+        height="48"
+        src="/favicon.svg"
+        width="48"
+      >
+      <div>
+        <h1 class="text-lg font-semibold tracking-[-0.01em]">Agent Skills</h1>
+        <p class="text-muted mt-2 text-sm">
+          Reusable capabilities for AI agents. Install them with a single
+          command to enhance your agents with access to procedural knowledge.
+        </p>
+      </div>
+    </header>
+
+    <label
+      class="group border-border text-muted focus-within:border-muted mb-6 flex cursor-text items-center gap-2 rounded-lg border px-3"
+    >
+      <svg
+        aria-hidden="true"
+        class="size-4 shrink-0"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input
+        aria-label="Search skills"
+        autocomplete="off"
+        class="text-foreground placeholder:text-muted min-w-0 flex-1 py-2.5 text-sm outline-none [&::-webkit-search-cancel-button]:hidden"
+        id="search"
+        placeholder="Search..."
+        spellcheck="false"
+        type="search"
+      >
+      <kbd
+        class="border-border shrink-0 rounded border px-1.5 font-mono text-xs leading-5 group-focus-within:invisible"
+        >/</kbd
+      >
+    </label>
+
+    <ul class="divide-border divide-y" id="skills">
+      {skills.map(({ data }) => (
+        <li data-search={`${data.name} ${data.description}`.toLowerCase()}>
+          <a
+            class="hover:bg-hover -mx-3 block rounded-lg px-3 py-4"
+            data-astro-prefetch
+            href={data.url}
+          >
+            <h2 class="font-mono text-[0.9375rem] font-medium">{data.name}</h2>
+            <p class="text-muted mt-2 line-clamp-2 text-sm">
+              {data.description}
+            </p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="text-muted py-4 text-sm" hidden id="no-results">
+      No skills match your search.
+    </p>
+  </main>
+
+  <script>
+    const search = document.querySelector("#search") as HTMLInputElement;
+    const noResults = document.querySelector("#no-results") as HTMLElement;
+    const items = [...document.querySelectorAll<HTMLLIElement>("#skills li")];
+
+    function filterSkills() {
+      const query = search.value.trim().toLowerCase();
+      for (const item of items) {
+        item.hidden = !item.dataset.search?.includes(query);
+      }
+      noResults.hidden = items.some((item) => !item.hidden);
+    }
+
+    function isTyping(target: EventTarget | null) {
+      return (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        (target instanceof HTMLElement && target.isContentEditable)
+      );
+    }
+
+    search.addEventListener("input", filterSkills);
+
+    search.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        search.blur();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !isTyping(event.target)) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+  </script>
+</Base>

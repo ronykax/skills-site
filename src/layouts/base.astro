@@ -1,0 +1,25 @@
+---
+interface Props {
+  description: string;
+  favicon?: string;
+  title: string;
+}
+
+const { title, description, favicon } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content={description} name="description">
+    {favicon && <link href={favicon} rel="icon">}
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body class="relative">
+    <div class="isolate">
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import { CopyButton } from "./copy-button";
+
+const COMMAND_TOKENS = [
+  { text: "npx", class: "text-fuchsia-700" },
+  { text: "skills add" },
+  { text: "ronykax/skills", class: "text-emerald-700" },
+  { text: "--skill", class: "text-sky-700" },
+  { text: "draw-icons", class: "text-emerald-700" },
+];
+
+const command = COMMAND_TOKENS.map((token) => token.text).join(" ");
+---
+
+<div
+  class="bg-surface mt-2 flex max-w-135 items-center gap-2 rounded-full p-1.5 pl-5 text-sm shadow-sm"
+>
+  <code class="min-w-0 flex-1 truncate py-2 font-semibold tracking-tight">
+    <span class="opacity-40 select-none">$ </span>
+    {COMMAND_TOKENS.map((token, index) => (
+      <span class={token.class}>
+        {index > 0 && " "}
+        {token.text}
+      </span>
+    ))}
+  </code>
+  <CopyButton text={command} client:visible />
+</div>
