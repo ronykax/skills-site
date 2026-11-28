@@ -2,9 +2,9 @@ name: Deploy
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
   repository_dispatch:
-    types: [skills-updated]
+    types: [ skills-updated ]
   workflow_dispatch:
 
 concurrency:

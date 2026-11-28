@@ -22,7 +22,7 @@ export function SponsorNote() {
             <QuestionIcon className="size-3.25 self-center" />
           </Popover.Trigger>
           <Popover.Portal container={popupContainer}>
-            <Popover.Positioner side="right" sideOffset={8}>
+            <Popover.Positioner side="top" sideOffset={8}>
               <Popover.Popup className="bg-foreground/65 text-background w-80 origin-(--transform-origin) rounded-2xl p-4 text-sm leading-relaxed shadow-lg backdrop-blur-md transition-[scale,opacity] duration-150 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0">
                 <Popover.Title className="font-semibold">
                   This spot is open

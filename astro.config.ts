@@ -4,6 +4,10 @@ import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   prefetch: true,
+  trailingSlash: "never",
+  build: {
+    format: "file",
+  },
   vite: {
     plugins: [tailwindcss()],
   },
