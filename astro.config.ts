@@ -1,9 +1,14 @@
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig, fontProviders } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 
 export default defineConfig({
   site: "https://skills.ronykax.com",
+  env: {
+    schema: {
+      POSTHOG_KEY: envField.string({ context: "client", access: "public" }),
+    },
+  },
   prefetch: true,
   trailingSlash: "never",
   build: {

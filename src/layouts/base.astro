@@ -20,18 +20,40 @@ const imageUrl = image && new URL(image, Astro.site);
     <meta content={title} property="og:title">
     <meta content={description} property="og:description">
     {imageUrl && (
-  <>
-    <meta content={imageUrl} property="og:image">
-    <meta content="1200" property="og:image:width">
-    <meta content="630" property="og:image:height">
-    <meta content="summary_large_image" name="twitter:card">
-  </>
-)}
+      <>
+        <meta content={imageUrl} property="og:image">
+        <meta content="1200" property="og:image:width">
+        <meta content="630" property="og:image:height">
+        <meta content="summary_large_image" name="twitter:card">
+      </>
+    )}
     <slot name="head" />
   </head>
   <body class="relative">
     <div class="isolate">
       <slot />
     </div>
+    <script>
+      import { POSTHOG_KEY } from "astro:env/client";
+      import posthog from "posthog-js";
+
+      posthog.init(POSTHOG_KEY, {
+        api_host: "/ingest",
+        ui_host: "https://us.posthog.com",
+        defaults: "2026-08-30",
+        autocapture: false,
+        cookieless_mode: "always",
+      });
+      posthog.register({ site: "skills" });
+
+      document.addEventListener("click", (event) => {
+        const tracked = (event.target as Element).closest<HTMLElement>(
+          "[data-event]"
+        );
+        if (tracked?.dataset.event) {
+          posthog.capture(tracked.dataset.event);
+        }
+      });
+    </script>
   </body>
 </html>

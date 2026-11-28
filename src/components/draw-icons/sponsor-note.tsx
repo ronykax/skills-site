@@ -1,6 +1,13 @@
 import { Popover } from "@base-ui/react/popover";
+import posthog from "posthog-js";
 import { useRef } from "react";
 import { QuestionIcon } from "./icons/ui-icons";
+
+function trackOpen(open: boolean) {
+  if (open) {
+    posthog.capture("sponsor_note_viewed");
+  }
+}
 
 export function SponsorNote() {
   const popupContainer = useRef<HTMLDivElement>(null);
@@ -9,7 +16,7 @@ export function SponsorNote() {
     <div ref={popupContainer}>
       <p className="flex items-baseline gap-1.25">
         <span className="text-sm opacity-50">Not sponsored by</span>
-        <Popover.Root>
+        <Popover.Root onOpenChange={trackOpen}>
           <Popover.Trigger
             className="inline-flex cursor-pointer items-baseline gap-1.25 rounded-md opacity-50 transition-opacity hover:opacity-75 focus-visible:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 data-popup-open:opacity-70"
             closeDelay={100}

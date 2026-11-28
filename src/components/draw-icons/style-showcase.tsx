@@ -1,6 +1,7 @@
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { gsap } from "gsap";
+import posthog from "posthog-js";
 import type { ComponentType, SVGProps } from "react";
 import {
   useCallback,
@@ -192,6 +193,7 @@ export function StyleShowcase() {
     const index = STYLES.findIndex((style) => style.name === name);
     if (index !== -1) {
       setActive(index);
+      posthog.capture("style_previewed", { style: name });
     }
   }, []);
 

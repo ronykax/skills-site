@@ -1,4 +1,5 @@
 import { Button } from "@base-ui/react/button";
+import posthog from "posthog-js";
 import { useCallback, useEffect, useState } from "react";
 import { CheckIcon, CopyIcon } from "./icons/ui-icons";
 
@@ -16,6 +17,7 @@ export function CopyButton({ text }: { text: string }) {
   const copy = useCallback(async () => {
     await navigator.clipboard.writeText(text);
     setCopied(true);
+    posthog.capture("command_copied", { command: text });
   }, [text]);
 
   return (
