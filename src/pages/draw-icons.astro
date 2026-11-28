@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import logoMark from "../assets/draw-icons/logo.svg";
+import ogImage from "../assets/draw-icons/og.png";
 import Grain from "../components/draw-icons/grain.astro";
 import InstallCommand from "../components/draw-icons/install-command.astro";
 import Navbar from "../components/draw-icons/navbar.astro";
@@ -13,7 +14,7 @@ import "../styles/draw-icons.css";
 <Base
   description="An Agent Skill that lets your agents create your app's entire icon set from a few product-specific rules, matching its visual identity and aesthetic."
   favicon={logoMark.src}
-  image="/draw-icons/og.png"
+  image={ogImage.src}
   title="draw-icons"
 >
   <Fragment slot="head">
