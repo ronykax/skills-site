@@ -1,4 +1,6 @@
 ---
+import { ConsentBanner } from "../components/consent-banner";
+
 interface Props {
   description: string;
   favicon?: string;
@@ -33,18 +35,10 @@ const imageUrl = image && new URL(image, Astro.site);
     <div class="isolate">
       <slot />
     </div>
+    <ConsentBanner client:only="react" />
     <script>
-      import { POSTHOG_KEY } from "astro:env/client";
+      import "../analytics";
       import posthog from "posthog-js";
-
-      posthog.init(POSTHOG_KEY, {
-        api_host: "/ingest",
-        ui_host: "https://us.posthog.com",
-        defaults: "2026-08-30",
-        autocapture: false,
-        cookieless_mode: "always",
-      });
-      posthog.register({ site: "skills" });
 
       document.addEventListener("click", (event) => {
         const tracked = (event.target as Element).closest<HTMLElement>(
