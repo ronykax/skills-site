@@ -1,5 +1,6 @@
 import { Button } from "@base-ui/react/button";
 import { useCallback, useState } from "react";
+import { track } from "../../track";
 import { CopiedDialog } from "./copied-dialog";
 import { ChevronRightIcon } from "./icons";
 
@@ -9,6 +10,7 @@ export function CopyPromptButton({ prompt }: { prompt: string }) {
   const copy = useCallback(async () => {
     await navigator.clipboard.writeText(prompt);
     setDialogOpen(true);
+    track("prompt_copied");
   }, [prompt]);
 
   return (

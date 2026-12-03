@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import logoMark from "../assets/draw-icons/logo.svg";
 import ogImage from "../assets/draw-icons/og.png";
+import { ConsentBanner } from "../components/draw-icons/consent-banner";
 import Grain from "../components/draw-icons/grain.astro";
 import InstallCommand from "../components/draw-icons/install-command.astro";
 import Navbar from "../components/draw-icons/navbar.astro";
@@ -17,6 +18,7 @@ import "../styles/draw-icons.css";
   image={ogImage.src}
   title="draw-icons"
 >
+  <ConsentBanner slot="consent" client:only="react" />
   <Fragment slot="head">
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" />

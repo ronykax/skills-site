@@ -8,6 +8,7 @@ import {
 } from "motion/react";
 import type { CSSProperties } from "react";
 import { useCallback, useState } from "react";
+import { track } from "../../track";
 import type { StickerPlacement } from "./stickers";
 import { STICKERS } from "./stickers";
 
@@ -23,6 +24,8 @@ const LEAN_SPRING = { stiffness: 300, damping: 40 };
 const MAX_LEAN = 14;
 const LEAN_AT_SPEED = 1500;
 const LIFTED_Z = STICKERS.length + 1;
+
+const draggedStickers = new Set<string>();
 
 const RESTING = {
   scale: 1,
@@ -41,7 +44,13 @@ function Sticker({
   order: number;
 }) {
   const [lifted, setLifted] = useState(false);
-  const lift = useCallback(() => setLifted(true), []);
+  const lift = useCallback(() => {
+    setLifted(true);
+    if (!draggedStickers.has(sticker.name)) {
+      draggedStickers.add(sticker.name);
+      track("sticker_dragged", { sticker: sticker.name });
+    }
+  }, [sticker.name]);
   const settle = useCallback(() => setLifted(false), []);
   const x = useMotionValue(0);
   const lean = useSpring(

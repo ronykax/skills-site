@@ -1,6 +1,7 @@
 import { Dialog } from "@base-ui/react/dialog";
 import drawIconsLogo from "../../assets/draw-icons/logo.svg";
 import checkSticker from "../../assets/make-stickers/stickers/check.svg";
+import { track } from "../../track";
 import { ArrowRightIcon, CloseIcon, PlusIcon } from "./icons";
 
 const SPONSOR_URL = "https://github.com/sponsors/ronykax";
@@ -11,6 +12,14 @@ const SPONSOR_SLOTS = [
   { shape: "55% 45% 40% 60% / 45% 58% 42% 55%", tilt: "rotate-3" },
   { shape: "48% 52% 60% 40% / 52% 40% 60% 48%", tilt: "-rotate-2" },
 ];
+
+function trackSponsorClick() {
+  track("sponsor_clicked", { location: "dialog" });
+}
+
+function trackRelatedSkillClick() {
+  track("related_skill_clicked", { skill: "draw-icons" });
+}
 
 interface CopiedDialogProps {
   onOpenChange: (open: boolean) => void;
@@ -50,6 +59,7 @@ export function CopiedDialog({ open, onOpenChange }: CopiedDialogProps) {
           <a
             className="bg-surface/60 group mt-2.5 flex items-center gap-3 rounded-2xl p-3 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
             href="/draw-icons"
+            onClick={trackRelatedSkillClick}
           >
             <img
               alt=""
@@ -77,6 +87,7 @@ export function CopiedDialog({ open, onOpenChange }: CopiedDialogProps) {
                   aria-label="Sponsor ronykax/skills on GitHub"
                   className={`flex aspect-5/4 items-center justify-center border-2 border-dashed border-zinc-300 text-zinc-400 transition-[rotate,border-color,color] duration-300 ease-out hover:rotate-0 hover:border-fuchsia-400 hover:text-fuchsia-600 focus-visible:rotate-0 focus-visible:border-fuchsia-400 focus-visible:text-fuchsia-600 focus-visible:outline-none ${slot.tilt}`}
                   href={SPONSOR_URL}
+                  onClick={trackSponsorClick}
                   rel="noopener"
                   style={{ borderRadius: slot.shape }}
                   target="_blank"
@@ -91,6 +102,7 @@ export function CopiedDialog({ open, onOpenChange }: CopiedDialogProps) {
             <a
               className="font-semibold underline decoration-dotted underline-offset-2 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
               href={REPOSITORY_URL}
+              onClick={trackSponsorClick}
               rel="noopener"
               target="_blank"
             >

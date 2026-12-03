@@ -1,18 +1,30 @@
----
-import { ConsentBanner } from "./consent-banner";
----
-
-<ConsentBanner client:only="react" />
 <script>
   import "../analytics";
   import { track } from "../track";
+
+  const PROPERTY_KEY = /^event(?<name>[A-Z].*)$/u;
+
+  function toSnakeCase(pascalCase: string) {
+    return pascalCase
+      .replace(/[A-Z]/gu, (letter) => `_${letter.toLowerCase()}`)
+      .slice(1);
+  }
+
+  function eventProperties(dataset: DOMStringMap) {
+    return Object.fromEntries(
+      Object.entries(dataset).flatMap(([key, value]) => {
+        const name = key.match(PROPERTY_KEY)?.groups?.name;
+        return name ? [[toSnakeCase(name), value]] : [];
+      })
+    );
+  }
 
   document.addEventListener("click", (event) => {
     const tracked = (event.target as Element).closest<HTMLElement>(
       "[data-event]"
     );
     if (tracked?.dataset.event) {
-      track(tracked.dataset.event);
+      track(tracked.dataset.event, eventProperties(tracked.dataset));
     }
   });
 </script>

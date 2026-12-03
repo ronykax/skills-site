@@ -1,27 +1,13 @@
 import { Button } from "@base-ui/react/button";
-import posthog from "posthog-js";
-import { useCallback, useState } from "react";
-import "../analytics";
+import { useConsent } from "../../use-consent";
 
 const buttonClass =
   "inline-flex h-8 cursor-pointer items-center rounded-full px-3.5 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400";
 
 export function ConsentBanner() {
-  const [open, setOpen] = useState(
-    () => posthog.get_explicit_consent_status() === "pending"
-  );
+  const { pending, accept, reject } = useConsent();
 
-  const accept = useCallback(() => {
-    posthog.opt_in_capturing();
-    setOpen(false);
-  }, []);
-
-  const reject = useCallback(() => {
-    posthog.opt_out_capturing();
-    setOpen(false);
-  }, []);
-
-  if (!open) {
+  if (!pending) {
     return null;
   }
 

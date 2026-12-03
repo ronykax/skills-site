@@ -36,5 +36,6 @@ const imageUrl = image && new URL(image, Astro.site);
       <slot />
     </div>
     <Analytics />
+    <slot name="consent" />
   </body>
 </html>
