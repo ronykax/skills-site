@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import ogImage from "../assets/make-stickers/og.png";
 import logoMark from "../assets/make-stickers/stickers/frog.svg";
 import { ConsentBanner } from "../components/make-stickers/consent-banner";
 import { CopyPromptButton } from "../components/make-stickers/copy-prompt-button";
@@ -7,6 +8,7 @@ import Faq from "../components/make-stickers/faq.astro";
 import Footer from "../components/make-stickers/footer.astro";
 import HowItWorks from "../components/make-stickers/how-it-works.astro";
 import Navbar from "../components/make-stickers/navbar.astro";
+import { AGENT_PROMPT } from "../components/make-stickers/prompt";
 import {
   HeroStickerBoard,
   MarginStickerBoard,
@@ -14,8 +16,6 @@ import {
 import Base from "../layouts/base.astro";
 import { canonicalUrl, INSTALL_COMMAND, skillSchema } from "../seo";
 import "../styles/make-stickers.css";
-
-const AGENT_PROMPT = "hello world";
 
 const DESCRIPTION =
   "make-stickers is a free Agent Skill that has your AI agent paint cute, hand-drawn SVG stickers for your site or app, all in one style so every set matches.";
@@ -70,6 +70,7 @@ const schema = skillSchema({
   name: "make-stickers",
   description: DESCRIPTION,
   page: canonicalUrl(Astro.url.pathname, Astro.site),
+  image: new URL(ogImage.src, Astro.site),
   faqs: FAQS,
 });
 ---
@@ -77,6 +78,7 @@ const schema = skillSchema({
 <Base
   description={DESCRIPTION}
   favicon={logoMark.src}
+  image={ogImage.src}
   schema={schema}
   title="make-stickers ⋅ AI Agent Skill for Cute SVG Stickers"
 >
@@ -99,7 +101,7 @@ const schema = skillSchema({
           class="pointer-events-auto flex max-w-xl flex-col items-center gap-8 text-center"
         >
           <h1
-            class="text-[clamp(2.5rem,14vw,4.25rem)] leading-[1.04] font-bold tracking-[-0.01em] whitespace-nowrap"
+            class="text-[clamp(2.5rem,14vw,4.25rem)] leading-[1.04] font-bold tracking-[-0.01em] whitespace-nowrap [word-spacing:0.12em]"
           >
             <span class="block">stickers that</span>
             <span class="block">stick together</span>

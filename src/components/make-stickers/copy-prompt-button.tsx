@@ -6,11 +6,18 @@ import { ChevronRightIcon } from "./icons";
 
 export function CopyPromptButton({ prompt }: { prompt: string }) {
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const copy = useCallback(async () => {
-    await navigator.clipboard.writeText(prompt);
+    try {
+      await navigator.clipboard.writeText(prompt);
+      setCopied(true);
+      track("prompt_copied");
+    } catch {
+      setCopied(false);
+      track("prompt_copy_failed");
+    }
     setDialogOpen(true);
-    track("prompt_copied");
   }, [prompt]);
 
   return (
@@ -22,7 +29,11 @@ export function CopyPromptButton({ prompt }: { prompt: string }) {
         Get the skill
         <ChevronRightIcon className="size-4.5 transition-transform group-hover:translate-x-0.5" />
       </Button>
-      <CopiedDialog onOpenChange={setDialogOpen} open={dialogOpen} />
+      <CopiedDialog
+        copied={copied}
+        onOpenChange={setDialogOpen}
+        open={dialogOpen}
+      />
     </>
   );
 }

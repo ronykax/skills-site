@@ -1,8 +1,9 @@
 import { Dialog } from "@base-ui/react/dialog";
-import drawIconsLogo from "../../assets/draw-icons/logo.svg";
 import checkSticker from "../../assets/make-stickers/stickers/check.svg";
+import questionMarkSticker from "../../assets/make-stickers/stickers/question-mark.svg";
 import { track } from "../../track";
-import { ArrowRightIcon, CloseIcon, PlusIcon } from "./icons";
+import { CloseIcon, PlusIcon } from "./icons";
+import { PROMPT_TEXT_PATH } from "./prompt";
 
 const SPONSOR_URL = "https://github.com/sponsors/ronykax";
 const REPOSITORY_URL = "https://github.com/ronykax/skills";
@@ -17,16 +18,29 @@ function trackSponsorClick() {
   track("sponsor_clicked", { location: "dialog" });
 }
 
-function trackRelatedSkillClick() {
-  track("related_skill_clicked", { skill: "draw-icons" });
-}
+const promptTextLink = (
+  <a
+    className="underline decoration-dotted underline-offset-2 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
+    href={PROMPT_TEXT_PATH}
+    rel="noopener"
+    target="_blank"
+  >
+    prompt as plain text
+  </a>
+);
 
 interface CopiedDialogProps {
+  copied: boolean;
   onOpenChange: (open: boolean) => void;
   open: boolean;
 }
 
-export function CopiedDialog({ open, onOpenChange }: CopiedDialogProps) {
+export function CopiedDialog({
+  copied,
+  open,
+  onOpenChange,
+}: CopiedDialogProps) {
+  const sticker = copied ? checkSticker : questionMarkSticker;
   return (
     <Dialog.Root onOpenChange={onOpenChange} open={open}>
       <Dialog.Portal>
@@ -42,40 +56,27 @@ export function CopiedDialog({ open, onOpenChange }: CopiedDialogProps) {
           <img
             alt=""
             className="pointer-events-none mb-3 size-16 select-none"
-            height={checkSticker.height}
-            src={checkSticker.src}
-            width={checkSticker.width}
+            height={sticker.height}
+            src={sticker.src}
+            width={sticker.width}
           />
           <Dialog.Title className="mt-3 pr-10 text-2xl font-bold tracking-tight [font-variation-settings:'ROND'_100]">
-            Prompt copied
+            {copied ? "Prompt copied" : "Couldn't copy the prompt"}
           </Dialog.Title>
-          <Dialog.Description className="mt-1 leading-relaxed opacity-60">
-            Paste it into your agent to start making stickers.
+          <Dialog.Description className="mt-2 leading-relaxed opacity-60">
+            {copied ? (
+              <>
+                Paste it into your agent to start making stickers. Nothing on
+                your clipboard? Open the {promptTextLink} and copy it from
+                there.
+              </>
+            ) : (
+              <>
+                Your browser blocked the clipboard. Open the {promptTextLink},
+                then copy it into your agent to start making stickers.
+              </>
+            )}
           </Dialog.Description>
-
-          <h3 className="mt-7 text-sm font-semibold opacity-50">
-            You might also like
-          </h3>
-          <a
-            className="bg-surface/60 group mt-2.5 flex items-center gap-3 rounded-2xl p-3 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
-            href="/draw-icons"
-            onClick={trackRelatedSkillClick}
-          >
-            <img
-              alt=""
-              className="size-9 shrink-0"
-              height={drawIconsLogo.height}
-              src={drawIconsLogo.src}
-              width={drawIconsLogo.width}
-            />
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="font-semibold">draw-icons</span>
-              <span className="text-sm text-pretty opacity-60">
-                Icons that match your app's style
-              </span>
-            </span>
-            <ArrowRightIcon className="mr-2 size-5 opacity-40 transition-transform group-hover:translate-x-0.5" />
-          </a>
 
           <h3 className="mt-7 text-sm font-semibold opacity-50">
             Sponsor spots are open

@@ -26,20 +26,6 @@ export function PlusIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function ArrowRightIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
-      <path
-        d="M3.5 8h9M9 4.5 12.5 8 9 11.5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  );
-}
-
 export function ChevronRightIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
