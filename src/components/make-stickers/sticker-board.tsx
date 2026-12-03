@@ -9,10 +9,10 @@ import {
 import type { CSSProperties } from "react";
 import { useCallback, useState } from "react";
 import { track } from "../../track";
-import type { StickerPlacement } from "./stickers";
-import { STICKERS } from "./stickers";
+import type { HeroSticker, MarginSticker, Sticker } from "./stickers";
+import { HERO_STICKERS, MARGIN_STICKERS } from "./stickers";
 
-const VISIBILITY: Record<StickerPlacement["from"], string> = {
+const VISIBILITY: Record<HeroSticker["from"], string> = {
   all: "block",
   tablet: "hidden md:block",
   desktop: "hidden lg:block",
@@ -23,7 +23,6 @@ const LIFT_TRANSITION = { duration: 0.2, ease: "easeOut" } as const;
 const LEAN_SPRING = { stiffness: 300, damping: 40 };
 const MAX_LEAN = 14;
 const LEAN_AT_SPEED = 1500;
-const LIFTED_Z = STICKERS.length + 1;
 
 const draggedStickers = new Set<string>();
 
@@ -36,12 +35,20 @@ const LIFTED = {
   filter: "drop-shadow(0px 10px 14px rgb(0 0 0 / 0.12))",
 };
 
-function Sticker({
+function DraggableSticker({
   sticker,
+  className,
+  placement,
   order,
+  liftedZ,
+  loading,
 }: {
-  sticker: StickerPlacement;
+  sticker: Sticker;
+  className: string;
+  placement: CSSProperties;
   order: number;
+  liftedZ: number;
+  loading: "eager" | "lazy";
 }) {
   const [lifted, setLifted] = useState(false);
   const lift = useCallback(() => {
@@ -63,27 +70,27 @@ function Sticker({
     LEAN_SPRING
   );
   const rotate = useTransform(lean, (degrees) => sticker.tilt + degrees);
-
-  const placement = {
-    "--x": `${sticker.x}%`,
-    "--y": `${sticker.y}%`,
-    "--mobile-x": sticker.mobile && `${sticker.mobile.x}%`,
-    "--mobile-y": sticker.mobile && `${sticker.mobile.y}%`,
+  const size = {
     "--size": sticker.size,
     "--aspect": sticker.image.height / sticker.image.width,
-    "--order": order,
   } as CSSProperties;
 
   return (
     <motion.div
-      className={`sticker select-none ${VISIBILITY[sticker.from]}`}
+      className={`sticker select-none ${className}`}
       drag
       dragSnapToOrigin
       dragTransition={RETURN_HOME}
       initial={RESTING}
       onDragStart={lift}
       onDragTransitionEnd={settle}
-      style={{ ...placement, x, rotate, zIndex: lifted ? LIFTED_Z : order }}
+      style={{
+        ...size,
+        ...placement,
+        x,
+        rotate,
+        zIndex: lifted ? liftedZ : order,
+      }}
       transition={LIFT_TRANSITION}
       whileDrag={LIFTED}
     >
@@ -92,6 +99,7 @@ function Sticker({
         className="block h-auto w-full"
         draggable={false}
         height={sticker.image.height}
+        loading={loading}
         src={sticker.image.src}
         width={sticker.image.width}
       />
@@ -99,12 +107,61 @@ function Sticker({
   );
 }
 
-export function StickerBoard() {
+function heroPlacement(sticker: HeroSticker, order: number) {
+  return {
+    "--x": `${sticker.x}%`,
+    "--y": `${sticker.y}%`,
+    "--mobile-x": sticker.mobile && `${sticker.mobile.x}%`,
+    "--mobile-y": sticker.mobile && `${sticker.mobile.y}%`,
+    "--order": order,
+  } as CSSProperties;
+}
+
+function marginPlacement(sticker: MarginSticker) {
+  return {
+    "--side": sticker.side === "left" ? -1 : 1,
+    "--into-margin": sticker.intoMargin,
+    "--y": `${sticker.y}%`,
+  } as CSSProperties;
+}
+
+export function HeroStickerBoard() {
   return (
     <MotionConfig reducedMotion="user">
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
-        {STICKERS.map((sticker, order) => (
-          <Sticker key={sticker.name} order={order} sticker={sticker} />
+        {HERO_STICKERS.map((sticker, order) => (
+          <DraggableSticker
+            className={`hero-sticker ${VISIBILITY[sticker.from]}`}
+            key={sticker.name}
+            liftedZ={HERO_STICKERS.length + 1}
+            loading="eager"
+            order={order}
+            placement={heroPlacement(sticker, order)}
+            sticker={sticker}
+          />
+        ))}
+      </div>
+    </MotionConfig>
+  );
+}
+
+export function MarginStickerBoard() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 hidden overflow-hidden lg:block"
+      >
+        {MARGIN_STICKERS.map((sticker, order) => (
+          <DraggableSticker
+            className="margin-sticker"
+            key={sticker.name}
+            liftedZ={MARGIN_STICKERS.length + 1}
+            loading="lazy"
+            order={order}
+            placement={marginPlacement(sticker)}
+            sticker={sticker}
+          />
         ))}
       </div>
     </MotionConfig>

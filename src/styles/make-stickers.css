@@ -5,6 +5,7 @@
   --color-foreground: #0a0a0a;
   --color-surface: #f2f2f4;
   --font-sans: var(--font-allo), system-ui, sans-serif;
+  --container-column: 44rem;
 }
 
 @layer base {
@@ -27,6 +28,14 @@
 }
 
 .sticker {
+  position: absolute;
+  width: calc(var(--size) * var(--unit));
+  touch-action: none;
+  cursor: grab;
+  translate: -50% -50%;
+}
+
+.hero-sticker {
   --unit: min(1rem, 1.12vw, 1.7dvh);
   --navbar-clearance: clamp(4.75rem, 2.5rem + 5.5dvh, 6.25rem);
   --lowest-top: calc(
@@ -37,13 +46,20 @@
     2
   );
 
-  position: absolute;
   top: max(var(--y), var(--lowest-top));
   left: var(--x);
-  width: calc(var(--size) * var(--unit));
-  touch-action: none;
-  cursor: grab;
-  translate: -50% -50%;
+}
+
+.margin-sticker {
+  --unit: min(1rem, 1.12vw);
+  --margin-width: calc((100% - var(--container-column)) / 2);
+
+  top: var(--y);
+  left: calc(
+    50% +
+    var(--side) *
+    (var(--container-column) / 2 + var(--into-margin) * var(--margin-width))
+  );
 }
 
 .sticker:active {
@@ -51,7 +67,7 @@
 }
 
 @media (max-width: 767px) {
-  .sticker {
+  .hero-sticker {
     --unit: 2.6vw;
 
     top: max(var(--mobile-y, var(--y)), var(--lowest-top));
@@ -60,7 +76,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sticker {
+  .hero-sticker {
     animation: sticker-land 560ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
     animation-delay: calc(var(--order) * 55ms + 150ms);
   }

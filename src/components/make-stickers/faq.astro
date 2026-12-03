@@ -1,8 +1,7 @@
 ---
+import acorn from "../../assets/make-stickers/stickers/acorn.svg";
 import lightBulb from "../../assets/make-stickers/stickers/light-bulb.svg";
 import questionMark from "../../assets/make-stickers/stickers/question-mark.svg";
-import snail from "../../assets/make-stickers/stickers/snail.svg";
-import teapot from "../../assets/make-stickers/stickers/teapot.svg";
 import type { Faq } from "../../seo";
 import { REPOSITORY_URL } from "../../seo";
 
@@ -14,8 +13,7 @@ const { faqs } = Astro.props;
 
 const DECORATIONS = [
   { sticker: lightBulb, class: "-top-10 -right-3 h-20 rotate-12" },
-  { sticker: snail, class: "-bottom-8 -left-5 h-12 -rotate-6" },
-  { sticker: teapot, class: "top-1/3 -left-24 hidden h-16 -rotate-8 lg:block" },
+  { sticker: acorn, class: "-bottom-8 -left-5 h-14 -rotate-6" },
 ];
 ---
 

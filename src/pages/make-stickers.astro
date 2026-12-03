@@ -7,7 +7,10 @@ import Faq from "../components/make-stickers/faq.astro";
 import Footer from "../components/make-stickers/footer.astro";
 import HowItWorks from "../components/make-stickers/how-it-works.astro";
 import Navbar from "../components/make-stickers/navbar.astro";
-import { StickerBoard } from "../components/make-stickers/sticker-board";
+import {
+  HeroStickerBoard,
+  MarginStickerBoard,
+} from "../components/make-stickers/sticker-board";
 import Base from "../layouts/base.astro";
 import { canonicalUrl, INSTALL_COMMAND, skillSchema } from "../seo";
 import "../styles/make-stickers.css";
@@ -83,9 +86,9 @@ const schema = skillSchema({
   <ConsentBanner slot="consent" client:only="react" />
   <div class="dot-grid text-foreground font-sans antialiased scheme-light">
     <div class="relative isolate flex min-h-dvh flex-col">
-      <StickerBoard client:load />
+      <HeroStickerBoard client:load />
       <div
-        class="pointer-events-none mx-auto w-full max-w-176 px-4 *:pointer-events-auto sm:px-6"
+        class="max-w-column pointer-events-none mx-auto w-full px-4 *:pointer-events-auto sm:px-6"
       >
         <Navbar />
       </div>
@@ -119,10 +122,13 @@ const schema = skillSchema({
         </section>
       </main>
     </div>
-    <div class="mx-auto w-full max-w-176 px-4 sm:px-6">
-      <HowItWorks />
-      <Faq faqs={FAQS} />
-      <Footer />
+    <div class="relative isolate">
+      <MarginStickerBoard client:visible />
+      <div class="max-w-column relative z-10 mx-auto w-full px-4 sm:px-6">
+        <HowItWorks />
+        <Faq faqs={FAQS} />
+        <Footer />
+      </div>
     </div>
   </div>
 </Base>
