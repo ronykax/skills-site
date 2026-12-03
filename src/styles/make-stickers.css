@@ -16,6 +16,8 @@
 
   h1 {
     font-variation-settings: "ROND" 100;
+    /* Allo stops at 700, so a stroke adds the extra weight. */
+    -webkit-text-stroke: 0.012em currentColor;
   }
 }
 
