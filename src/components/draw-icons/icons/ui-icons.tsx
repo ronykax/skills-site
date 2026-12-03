@@ -90,3 +90,92 @@ export function CheckIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function SearchIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M10.25 10.25 13.25 13.25"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function SlidersIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <path
+        d="M2.75 5H4.5M8 5H13.25M2.75 11H8M11.5 11H13.25"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="6.25"
+        cy="5"
+        r="1.75"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="9.75"
+        cy="11"
+        r="1.75"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function PencilIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <path
+        d="M9.75 4.25 11 3A1.41 1.41 0 0 1 13 5L11.75 6.25 5.5 12.5 2.75 13.25 3.5 10.5Z"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+      <path
+        d="M9 5 11 7"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function DocumentIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <rect
+        height="10.5"
+        rx="1.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+        width="9.5"
+        x="3.25"
+        y="2.75"
+      />
+      <path
+        d="M5.75 6H10.25M5.75 8.5H10.25M5.75 11H8.25"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}

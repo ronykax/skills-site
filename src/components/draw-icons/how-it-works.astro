@@ -1,32 +1,34 @@
 ---
-import { DuotoneFolderIcon } from "./icons/duotone-icons";
-import { SlabCameraIcon } from "./icons/slab-icons";
-import { VellumLayersIcon } from "./icons/vellum-icons";
-import { WhiteboardBulbIcon } from "./icons/whiteboard-icons";
+import {
+  DocumentIcon,
+  PencilIcon,
+  SearchIcon,
+  SlidersIcon,
+} from "./icons/ui-icons";
 
 const STEPS = [
   {
     title: "Finds your icons",
     text: "Lists every icon your product uses, once each.",
-    icon: DuotoneFolderIcon,
+    icon: SearchIcon,
     color: "#f97316",
   },
   {
     title: "Fits the style to your UI",
     text: "Takes weight, corners, and tones from your UI.",
-    icon: WhiteboardBulbIcon,
+    icon: SlidersIcon,
     color: "#2563eb",
   },
   {
     title: "Draws and checks",
     text: "Draws each SVG, then renders and fixes it.",
-    icon: SlabCameraIcon,
+    icon: PencilIcon,
     color: "#0ea5e9",
   },
   {
     title: "Saves the rules",
     text: "Writes ICONS.md so future icons match.",
-    icon: VellumLayersIcon,
+    icon: DocumentIcon,
     color: "#7c3aed",
   },
 ];
@@ -41,7 +43,7 @@ const STEPS = [
       class="text-[clamp(1.875rem,3.5vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.04em]"
       id="how-it-works"
     >
-      How draw-icons works
+      How it works
     </h2>
     <p class="text-lg leading-relaxed">
       draw-icons is a free Agent Skill that makes your AI agent draw a custom
