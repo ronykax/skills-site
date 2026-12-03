@@ -8,5 +8,9 @@ posthog.init(POSTHOG_KEY, {
   autocapture: false,
   cookieless_mode: "on_reject",
   opt_out_capturing_by_default: true,
+  loaded: (client) =>
+    client.register({
+      site: "skills",
+      page: location.pathname.split("/")[1] || "home",
+    }),
 });
-posthog.register({ site: "skills" });

@@ -1,11 +1,11 @@
 import { Popover } from "@base-ui/react/popover";
-import posthog from "posthog-js";
 import { useRef } from "react";
+import { track } from "../../track";
 import { QuestionIcon } from "./icons/ui-icons";
 
 function trackOpen(open: boolean) {
   if (open) {
-    posthog.capture("sponsor_note_viewed");
+    track("sponsor_note_viewed");
   }
 }
 

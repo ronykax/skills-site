@@ -1,7 +1,6 @@
 import { Toggle } from "@base-ui/react/toggle";
 import { ToggleGroup } from "@base-ui/react/toggle-group";
 import { gsap } from "gsap";
-import posthog from "posthog-js";
 import type { ComponentType, SVGProps } from "react";
 import {
   useCallback,
@@ -10,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { track } from "../../track";
 import * as Duotone from "./icons/duotone-icons";
 import * as Notdog from "./icons/notdog-icons";
 import * as Pixel from "./icons/pixel-icons";
@@ -193,7 +193,7 @@ export function StyleShowcase() {
     const index = STYLES.findIndex((style) => style.name === name);
     if (index !== -1) {
       setActive(index);
-      posthog.capture("style_previewed", { style: name });
+      track("style_previewed", { style: name });
     }
   }, []);
 

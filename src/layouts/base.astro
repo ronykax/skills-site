@@ -2,14 +2,13 @@
 import Analytics from "../components/analytics.astro";
 
 interface Props {
-  analytics?: boolean;
   description: string;
   favicon?: string;
   image?: string;
   title: string;
 }
 
-const { title, description, favicon, image, analytics = true } = Astro.props;
+const { title, description, favicon, image } = Astro.props;
 const imageUrl = image && new URL(image, Astro.site);
 ---
 
@@ -36,6 +35,6 @@ const imageUrl = image && new URL(image, Astro.site);
     <div class="isolate">
       <slot />
     </div>
-    {analytics && <Analytics />}
+    <Analytics />
   </body>
 </html>
