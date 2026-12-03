@@ -1,0 +1,61 @@
+---
+import { Font } from "astro:assets";
+import logoMark from "../assets/make-stickers/stickers/frog.svg";
+import { CopyPromptButton } from "../components/make-stickers/copy-prompt-button";
+import Navbar from "../components/make-stickers/navbar.astro";
+import { StickerBoard } from "../components/make-stickers/sticker-board";
+import Base from "../layouts/base.astro";
+import "../styles/make-stickers.css";
+
+const AGENT_PROMPT = "hello world";
+---
+
+<Base
+  analytics={false}
+  description="An Agent Skill that lets your agents paint cute SVG stickers for your site or app, all in one hand-drawn style so every set matches."
+  favicon={logoMark.src}
+  title="make-stickers"
+>
+  <Fragment slot="head">
+    <Font cssVariable="--font-allo" preload />
+  </Fragment>
+  <div
+    class="dot-grid text-foreground relative isolate flex min-h-dvh flex-col font-sans antialiased scheme-light"
+  >
+    <StickerBoard client:load />
+    <div
+      class="pointer-events-none mx-auto w-full max-w-176 px-4 *:pointer-events-auto sm:px-6"
+    >
+      <Navbar />
+    </div>
+    <main
+      class="pointer-events-none relative z-10 flex flex-1 items-center justify-center px-6 py-40 md:py-48 lg:-mt-20 lg:py-24"
+    >
+      <section
+        class="pointer-events-auto flex max-w-xl flex-col items-center gap-8 text-center"
+      >
+        <h1
+          class="text-[clamp(2.5rem,14vw,4.25rem)] leading-[1.04] font-bold tracking-tight whitespace-nowrap"
+        >
+          <span class="block">stickers that</span>
+          <span class="block">stick together</span>
+        </h1>
+        <p class="max-w-md text-lg leading-relaxed text-pretty">
+          An{" "}
+          <a
+            class="underline decoration-dotted underline-offset-2 transition-[text-decoration-color] hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
+            href="https://agentskills.io/"
+            rel="nofollow noopener"
+            target="_blank"
+            >Agent Skill</a
+          >{" "}
+          that lets your agents paint cute SVG stickers for your app, all in one
+          hand-drawn style.
+        </p>
+        <div class="mt-2">
+          <CopyPromptButton prompt={AGENT_PROMPT} client:load />
+        </div>
+      </section>
+    </main>
+  </div>
+</Base>

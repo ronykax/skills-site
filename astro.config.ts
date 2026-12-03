@@ -41,5 +41,19 @@ export default defineConfig({
       styles: ["italic"],
       subsets: ["latin"],
     },
+    {
+      provider: fontProviders.local(),
+      name: "Allo",
+      cssVariable: "--font-allo",
+      options: {
+        variants: [
+          {
+            src: ["./src/assets/make-stickers/allo-variable.woff2"],
+            weight: "400 700",
+            style: "normal",
+          },
+        ],
+      },
+    },
   ],
 });

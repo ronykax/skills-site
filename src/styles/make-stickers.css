@@ -1,0 +1,83 @@
+@import "./base.css";
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #0a0a0a;
+  --color-surface: #f2f2f4;
+  --font-sans: var(--font-allo), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    font-variation-settings: "ROND" 30;
+    font-weight: 450;
+    background-color: var(--color-background);
+  }
+
+  h1 {
+    font-variation-settings: "ROND" 100;
+  }
+}
+
+.dot-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='1.25' fill='%23d4d4d8'/%3E%3C/svg%3E");
+  background-size: 32px 32px;
+}
+
+.sticker {
+  --unit: min(1rem, 1.12vw);
+
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: calc(var(--size) * var(--unit));
+  touch-action: none;
+  cursor: grab;
+  translate: -50% -50%;
+}
+
+.sticker:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 767px) {
+  .sticker {
+    --unit: 2.6vw;
+
+    top: var(--mobile-y, var(--y));
+    left: var(--mobile-x, var(--x));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sticker {
+    animation: sticker-land 560ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--order) * 55ms + 150ms);
+  }
+
+  .sticker > img {
+    transition: rotate 200ms ease-out;
+  }
+}
+
+.sticker:active > img {
+  rotate: 6deg;
+}
+
+@media (hover: hover) {
+  .sticker:hover > img {
+    rotate: 6deg;
+  }
+}
+
+@keyframes sticker-land {
+  from {
+    opacity: 0;
+    scale: 1.35;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}

@@ -1,0 +1,18 @@
+---
+import { ConsentBanner } from "./consent-banner";
+---
+
+<ConsentBanner client:only="react" />
+<script>
+  import "../analytics";
+  import posthog from "posthog-js";
+
+  document.addEventListener("click", (event) => {
+    const tracked = (event.target as Element).closest<HTMLElement>(
+      "[data-event]"
+    );
+    if (tracked?.dataset.event) {
+      posthog.capture(tracked.dataset.event);
+    }
+  });
+</script>

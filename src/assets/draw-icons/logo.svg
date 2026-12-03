@@ -6,13 +6,11 @@
   xmlns="http://www.w3.org/2000/svg"
 >
   <title>draw-icons</title>
-  <clipPath id="logo-mark-shape">
-    <rect height="24" rx="7" width="24" />
-  </clipPath>
-  <g clip-path="url(#logo-mark-shape)">
-    <path d="M0 0h24v24H0z" fill="#3070ff" />
-    <path d="M0 24 12 12l12 12z" fill="#22bb6b" />
-    <path d="M24 0 12 12l12 12z" fill="#e5a500" />
-    <path d="M0 0h24L12 12z" fill="#ff4fa3" />
-  </g>
+  <rect fill="#16161c" height="24" rx="6" width="24" />
+  <path d="M7 3H17V6.5H7Z" fill="#ff5c9f" />
+  <path
+    d="M7.5 6.5H16.5L18.25 11.25Q18.5 12.4 17.7 13.5L12 21.5 6.3 13.5Q5.5 12.4 5.75 11.25ZM12 9.75A2 2 0 1 0 12 13.75A2 2 0 1 0 12 9.75ZM11.25 13.5V19.25L12 20.5 12.75 19.25V13.5Z"
+    fill="#ffc22e"
+    fill-rule="evenodd"
+  />
 </svg>

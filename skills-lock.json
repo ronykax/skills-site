@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "draw-icons": {
+      "commit": "af3e82c4c8b831ca1d3d984ac629a731b6ea3e70",
+      "computedHash": "a86dcad4dfdb37e31a2c49af5ac20a83779fcfc9a595a6f18e5e4fee51dab383",
+      "installMode": "copy",
+      "skillPath": "skills/draw-icons/SKILL.md",
+      "source": "ronykax/skills",
+      "sourceType": "github"
+    },
+    "make-stickers": {
+      "commit": "af3e82c4c8b831ca1d3d984ac629a731b6ea3e70",
+      "computedHash": "44d2579cb1a8279170815900baecd80dc3e5e0f1108af1a554f16098343e16ab",
+      "installMode": "copy",
+      "skillPath": "skills/make-stickers/SKILL.md",
+      "source": "ronykax/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

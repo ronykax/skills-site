@@ -1,14 +1,15 @@
 ---
-import { ConsentBanner } from "../components/consent-banner";
+import Analytics from "../components/analytics.astro";
 
 interface Props {
+  analytics?: boolean;
   description: string;
   favicon?: string;
   image?: string;
   title: string;
 }
 
-const { title, description, favicon, image } = Astro.props;
+const { title, description, favicon, image, analytics = true } = Astro.props;
 const imageUrl = image && new URL(image, Astro.site);
 ---
 
@@ -35,19 +36,6 @@ const imageUrl = image && new URL(image, Astro.site);
     <div class="isolate">
       <slot />
     </div>
-    <ConsentBanner client:only="react" />
-    <script>
-      import "../analytics";
-      import posthog from "posthog-js";
-
-      document.addEventListener("click", (event) => {
-        const tracked = (event.target as Element).closest<HTMLElement>(
-          "[data-event]"
-        );
-        if (tracked?.dataset.event) {
-          posthog.capture(tracked.dataset.event);
-        }
-      });
-    </script>
+    {analytics && <Analytics />}
   </body>
 </html>
