@@ -27,10 +27,18 @@
 }
 
 .sticker {
-  --unit: min(1rem, 1.12vw);
+  --unit: min(1rem, 1.12vw, 1.7dvh);
+  --navbar-clearance: clamp(4.75rem, 2.5rem + 5.5dvh, 6.25rem);
+  --lowest-top: calc(
+    var(--navbar-clearance) +
+    var(--size) *
+    var(--unit) *
+    var(--aspect) /
+    2
+  );
 
   position: absolute;
-  top: var(--y);
+  top: max(var(--y), var(--lowest-top));
   left: var(--x);
   width: calc(var(--size) * var(--unit));
   touch-action: none;
@@ -46,7 +54,7 @@
   .sticker {
     --unit: 2.6vw;
 
-    top: var(--mobile-y, var(--y));
+    top: max(var(--mobile-y, var(--y)), var(--lowest-top));
     left: var(--mobile-x, var(--x));
   }
 }

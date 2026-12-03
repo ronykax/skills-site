@@ -1,6 +1,6 @@
 ---
-import logoMark from "../../assets/make-stickers/stickers/frog.svg";
-import { HeartIcon, SlashIcon, StarIcon } from "../draw-icons/icons/ui-icons";
+import { HeartIcon, StarIcon } from "../draw-icons/icons/ui-icons";
+import Breadcrumb from "./breadcrumb.astro";
 
 const buttonClass =
   "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-semibold text-sm transition-colors";
@@ -10,23 +10,7 @@ const buttonClass =
   <div
     class="flex w-full items-center justify-between gap-4 rounded-full bg-white/77.5 py-2 pr-2 pl-4 shadow-sm ring-1 ring-black/6 backdrop-blur-xs"
   >
-    <div class="flex items-center gap-2.5">
-      <img
-        alt=""
-        class="h-6 w-auto shrink-0"
-        height={logoMark.height}
-        src={logoMark.src}
-        width={logoMark.width}
-      >
-      <nav
-        aria-label="Breadcrumb"
-        class="flex items-center gap-0 text-[17px] font-bold tracking-tight whitespace-nowrap"
-      >
-        <a class="opacity-45 hover:underline max-sm:hidden" href="/">skills</a>
-        <SlashIcon aria-hidden className="size-4 max-sm:hidden" />
-        <span aria-current="page">make-stickers</span>
-      </nav>
-    </div>
+    <Breadcrumb />
     <div class="flex items-center gap-2">
       <a
         data-event="star_clicked"

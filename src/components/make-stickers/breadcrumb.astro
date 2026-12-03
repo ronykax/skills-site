@@ -1,0 +1,31 @@
+---
+import logoMark from "../../assets/make-stickers/stickers/frog.svg";
+import { SlashIcon } from "../draw-icons/icons/ui-icons";
+
+interface Props {
+  logoOnlyOnPhones?: boolean;
+}
+
+const { logoOnlyOnPhones = false } = Astro.props;
+---
+
+<div class="flex items-center gap-2.5">
+  <img
+    alt=""
+    class="h-6 w-auto shrink-0"
+    height={logoMark.height}
+    src={logoMark.src}
+    width={logoMark.width}
+  >
+  <nav
+    aria-label="Breadcrumb"
+    class:list={[
+      "flex items-center gap-0 text-[17px] font-bold tracking-tight whitespace-nowrap",
+      logoOnlyOnPhones && "max-sm:hidden",
+    ]}
+  >
+    <a class="opacity-45 hover:underline max-sm:hidden" href="/">skills</a>
+    <SlashIcon aria-hidden className="size-4 max-sm:hidden" />
+    <span aria-current="page">make-stickers</span>
+  </nav>
+</div>

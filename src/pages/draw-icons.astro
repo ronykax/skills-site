@@ -3,20 +3,79 @@ import { Font } from "astro:assets";
 import logoMark from "../assets/draw-icons/logo.svg";
 import ogImage from "../assets/draw-icons/og.png";
 import { ConsentBanner } from "../components/draw-icons/consent-banner";
+import Faq from "../components/draw-icons/faq.astro";
+import Footer from "../components/draw-icons/footer.astro";
 import Grain from "../components/draw-icons/grain.astro";
+import HowItWorks from "../components/draw-icons/how-it-works.astro";
 import InstallCommand from "../components/draw-icons/install-command.astro";
 import Navbar from "../components/draw-icons/navbar.astro";
 import { SponsorNote } from "../components/draw-icons/sponsor-note";
 import { StyleShowcase } from "../components/draw-icons/style-showcase";
 import Base from "../layouts/base.astro";
+import { canonicalUrl, INSTALL_COMMAND, skillSchema } from "../seo";
 import "../styles/draw-icons.css";
+
+const DESCRIPTION =
+  "draw-icons is a free Agent Skill that has your AI agent draw custom SVG icon sets that match your product's style: pixel, duotone, hand-drawn, and more.";
+
+const FAQS = [
+  {
+    question: "What is draw-icons?",
+    answer:
+      "An Agent Skill by Rony Kati that teaches your AI coding agent to draw custom SVG icons in your product's style.",
+  },
+  {
+    question: "How do I install draw-icons?",
+    answer: `Run \`${INSTALL_COMMAND} --skill draw-icons\` in your project. Run it again to update.`,
+  },
+  {
+    question: "Which AI agents work with draw-icons?",
+    answer:
+      "Any agent that supports Agent Skills, including Claude Code, Codex, Cursor, and GitHub Copilot.",
+  },
+  {
+    question: "Which icon styles can draw-icons make?",
+    answer:
+      "Outline, solid, duotone, pixel, hand-drawn, sketched, and more. Or name a mood, like playful, and it sets the rules.",
+  },
+  {
+    question:
+      "Can draw-icons replace Lucide, Heroicons, or another icon library?",
+    answer:
+      "Yes. It redraws icons from Lucide, Heroicons, Phosphor, and react-icons in your style, from scratch, and swaps them in.",
+  },
+  {
+    question: "What files does draw-icons create?",
+    answer:
+      "One currentColor SVG per icon, plus ICONS.md with the rules that keep later icons matching.",
+  },
+  {
+    question: "What does draw-icons not do?",
+    answer:
+      "It won't redraw brand logos or put letters in icons, and it draws vector icons, not illustrations.",
+  },
+  {
+    question: "Is draw-icons free?",
+    answer:
+      "Yes. It's free and open source under Apache 2.0, on GitHub at ronykax/skills.",
+  },
+];
+
+const schema = skillSchema({
+  name: "draw-icons",
+  description: DESCRIPTION,
+  page: canonicalUrl(Astro.url.pathname, Astro.site),
+  image: new URL(ogImage.src, Astro.site),
+  faqs: FAQS,
+});
 ---
 
 <Base
-  description="An Agent Skill that lets your agents create your app's entire icon set from a few product-specific rules, matching its visual identity and aesthetic."
+  description={DESCRIPTION}
   favicon={logoMark.src}
   image={ogImage.src}
-  title="draw-icons"
+  schema={schema}
+  title="draw-icons ⋅ AI Agent Skill for Custom SVG Icon Sets"
 >
   <ConsentBanner slot="consent" client:only="react" />
   <Fragment slot="head">
@@ -62,6 +121,11 @@ import "../styles/draw-icons.css";
         </section>
         <StyleShowcase client:load />
       </main>
+    </div>
+    <div class="mx-auto max-w-6xl px-6 sm:px-8">
+      <HowItWorks />
+      <Faq faqs={FAQS} />
+      <Footer />
     </div>
   </div>
 </Base>

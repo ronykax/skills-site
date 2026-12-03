@@ -71,7 +71,7 @@ export function CopiedDialog({ open, onOpenChange }: CopiedDialogProps) {
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="font-semibold">draw-icons</span>
               <span className="text-sm text-pretty opacity-60">
-                Icons that look like they belong
+                Icons that match your app's style
               </span>
             </span>
             <ArrowRightIcon className="mr-2 size-5 opacity-40 transition-transform group-hover:translate-x-0.5" />

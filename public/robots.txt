@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ingest/
+
+Sitemap: https://skills.ronykax.com/sitemap.xml

@@ -1,17 +1,21 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../layouts/base.astro";
+import { homeSchema } from "../seo";
 import "../styles/home.css";
 
 const skills = (await getCollection("skills")).sort((a, b) =>
   a.data.name.localeCompare(b.data.name)
 );
+
+const schema = homeSchema(Astro.site as URL);
 ---
 
 <Base
-  description="Agent skills by Rony Kati."
+  description="Free, open-source Agent Skills by Rony Kati (ronykax) for Claude Code, Codex, Cursor, and other AI agents. Install any skill with one command."
   favicon="/favicon.svg"
-  title="Agent Skills"
+  schema={schema}
+  title="Agent Skills by Rony Kati (ronykax)"
 >
   <main class="mx-auto max-w-160 px-4 py-16">
     <header class="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-[auto_1fr]">
@@ -25,8 +29,9 @@ const skills = (await getCollection("skills")).sort((a, b) =>
       <div>
         <h1 class="text-lg font-semibold tracking-[-0.01em]">Agent Skills</h1>
         <p class="text-muted mt-2 text-sm">
-          Rony's reusable capabilities for AI agents. Install them with a single
-          command to enhance your agents with access to procedural knowledge.
+          Rony Kati's reusable capabilities for AI agents. Install them with a
+          single command to enhance your agents with access to procedural
+          knowledge.
         </p>
       </div>
     </header>

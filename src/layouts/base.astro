@@ -1,26 +1,38 @@
 ---
 import Analytics from "../components/analytics.astro";
+import { canonicalUrl, SITE_NAME } from "../seo";
 
 interface Props {
   description: string;
   favicon?: string;
   image?: string;
+  schema?: object;
   title: string;
 }
 
-const { title, description, favicon, image } = Astro.props;
+const { title, description, favicon, image, schema } = Astro.props;
+const canonical = canonicalUrl(Astro.url.pathname, Astro.site);
 const imageUrl = image && new URL(image, Astro.site);
+// JSON.stringify leaves "</script>" intact, which would end the tag early.
+const jsonLd = schema && JSON.stringify(schema).replaceAll("<", "\\u003c");
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1" name="viewport">
-    <meta content={description} name="description">
-    {favicon && <link href={favicon} rel="icon">}
     <title>{title}</title>
+    <meta content={description} name="description">
+    <meta content="Rony Kati" name="author">
+    <link href={canonical} rel="canonical">
+    {favicon && <link href={favicon} rel="icon">}
+    <link href="/sitemap.xml" rel="sitemap" type="application/xml">
+    <meta content="website" property="og:type">
+    <meta content={SITE_NAME} property="og:site_name">
+    <meta content={canonical} property="og:url">
     <meta content={title} property="og:title">
     <meta content={description} property="og:description">
+    <meta content="@ronykax" name="twitter:creator">
     {imageUrl && (
       <>
         <meta content={imageUrl} property="og:image">
@@ -29,6 +41,7 @@ const imageUrl = image && new URL(image, Astro.site);
         <meta content="summary_large_image" name="twitter:card">
       </>
     )}
+    {jsonLd && <script set:html={jsonLd} type="application/ld+json" />}
     <slot name="head" />
   </head>
   <body class="relative">

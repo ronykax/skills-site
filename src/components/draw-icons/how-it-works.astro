@@ -1,0 +1,62 @@
+---
+import { DuotoneFolderIcon } from "./icons/duotone-icons";
+import { SlabCameraIcon } from "./icons/slab-icons";
+import { VellumLayersIcon } from "./icons/vellum-icons";
+import { WhiteboardBulbIcon } from "./icons/whiteboard-icons";
+
+const STEPS = [
+  {
+    title: "Finds your icons",
+    text: "Lists every icon your product uses, once each.",
+    icon: DuotoneFolderIcon,
+    color: "#f97316",
+  },
+  {
+    title: "Fits the style to your UI",
+    text: "Takes weight, corners, and tones from your UI.",
+    icon: WhiteboardBulbIcon,
+    color: "#2563eb",
+  },
+  {
+    title: "Draws and checks",
+    text: "Draws each SVG, then renders and fixes it.",
+    icon: SlabCameraIcon,
+    color: "#0ea5e9",
+  },
+  {
+    title: "Saves the rules",
+    text: "Writes ICONS.md so future icons match.",
+    icon: VellumLayersIcon,
+    color: "#7c3aed",
+  },
+];
+---
+
+<section
+  aria-labelledby="how-it-works"
+  class="border-foreground/10 border-t py-20 lg:py-28"
+>
+  <div class="flex max-w-2xl flex-col gap-5">
+    <h2
+      class="text-[clamp(1.875rem,3.5vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.04em]"
+      id="how-it-works"
+    >
+      How draw-icons works
+    </h2>
+    <p class="text-lg leading-relaxed">
+      draw-icons is a free Agent Skill that makes your AI agent draw a custom
+      SVG icon set in your product's style.
+    </p>
+  </div>
+  <ol class="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {STEPS.map(({ title, text, icon: StepIcon, color }) => (
+      <li class="bg-surface flex flex-col gap-3 rounded-3xl p-6">
+        <span class="mb-3 size-10 *:size-full" style={{ color }}>
+          <StepIcon />
+        </span>
+        <h3 class="text-lg font-semibold tracking-tight">{title}</h3>
+        <p class="text-sm leading-relaxed opacity-70">{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

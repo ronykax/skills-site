@@ -70,6 +70,7 @@ function Sticker({
     "--mobile-x": sticker.mobile && `${sticker.mobile.x}%`,
     "--mobile-y": sticker.mobile && `${sticker.mobile.y}%`,
     "--size": sticker.size,
+    "--aspect": sticker.image.height / sticker.image.width,
     "--order": order,
   } as CSSProperties;
 

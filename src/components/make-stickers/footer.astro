@@ -1,0 +1,34 @@
+---
+import { REPOSITORY_URL } from "../../seo";
+import Breadcrumb from "./breadcrumb.astro";
+
+const buttonClass =
+  "inline-flex h-9 items-center rounded-full bg-surface px-3.5 font-semibold text-sm transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400";
+---
+
+<footer class="mt-12 pb-10">
+  <div
+    class="flex w-full items-center justify-between gap-4 rounded-full bg-white/77.5 py-2 pr-2 pl-4 shadow-sm ring-1 ring-black/6 backdrop-blur-xs"
+  >
+    <Breadcrumb logoOnlyOnPhones />
+    <nav aria-label="More skills" class="flex items-center gap-2">
+      <a
+        class={buttonClass}
+        data-event="related_skill_clicked"
+        data-event-skill="draw-icons"
+        href="/draw-icons"
+        >draw-icons</a
+      >
+      <a class={buttonClass} href="/">All skills</a>
+      <a
+        class={buttonClass}
+        data-event="star_clicked"
+        data-event-location="footer"
+        href={REPOSITORY_URL}
+        rel="noopener"
+        target="_blank"
+        >GitHub</a
+      >
+    </nav>
+  </div>
+</footer>

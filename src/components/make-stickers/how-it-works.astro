@@ -1,0 +1,62 @@
+---
+import check from "../../assets/make-stickers/stickers/check.svg";
+import magnifier from "../../assets/make-stickers/stickers/magnifier.svg";
+import paintbrush from "../../assets/make-stickers/stickers/paintbrush.svg";
+import speechBubble from "../../assets/make-stickers/stickers/speech-bubble.svg";
+
+const STEPS = [
+  {
+    title: "Reads your project",
+    text: "Picks subjects from your copy and a palette from your brand.",
+    sticker: magnifier,
+  },
+  {
+    title: "Asks what’s missing",
+    text: "One round of questions: subjects, count, and where to save.",
+    sticker: speechBubble,
+  },
+  {
+    title: "Paints with one generator",
+    text: "Every sticker uses the same script, so every set matches.",
+    sticker: paintbrush,
+  },
+  {
+    title: "Checks every sticker",
+    text: "Renders a preview and repaints until each one passes.",
+    sticker: check,
+  },
+];
+---
+
+<section aria-labelledby="how-it-works" class="pt-24 pb-20">
+  <div class="flex flex-col items-center gap-4 text-center">
+    <h2
+      class="text-[clamp(2rem,7vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.01em] [font-variation-settings:'ROND'_100]"
+      id="how-it-works"
+    >
+      how it works
+    </h2>
+    <p class="max-w-lg text-lg leading-relaxed text-pretty opacity-70">
+      make-stickers is a free Agent Skill that makes your AI agent paint SVG
+      stickers in one matching style.
+    </p>
+  </div>
+  <ol class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {STEPS.map(({ title, text, sticker }) => (
+      <li class="flex flex-col items-start rounded-[1.75rem] bg-white p-6 shadow-sm ring-1 ring-black/6">
+        <img
+          alt=""
+          class="mb-4 h-14 w-auto select-none"
+          height={sticker.height}
+          loading="lazy"
+          src={sticker.src}
+          width={sticker.width}
+        >
+        <h3 class="text-lg font-bold [font-variation-settings:'ROND'_100]">
+          {title}
+        </h3>
+        <p class="mt-1 leading-relaxed text-pretty opacity-70">{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
