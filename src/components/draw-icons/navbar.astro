@@ -1,6 +1,10 @@
 ---
 import logoMark from "../../assets/draw-icons/logo.svg";
+import { fetchStarCount, formatStarCount } from "../../github-stars";
+import { REPOSITORY_URL } from "../../seo";
 import { HeartIcon, SlashIcon, StarIcon } from "./icons/ui-icons";
+
+const starCount = await fetchStarCount();
 
 const buttonClass =
   "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 font-medium text-sm transition-colors";
@@ -27,13 +31,16 @@ const buttonClass =
   <div class="flex items-center gap-2">
     <a
       data-event="star_clicked"
-      href="https://github.com/ronykax/skills"
+      href={REPOSITORY_URL}
       rel="noopener"
       target="_blank"
       class:list={[buttonClass, "bg-surface hover:bg-zinc-200"]}
     >
       <StarIcon aria-hidden className="size-4 scale-120 text-amber-500" />
       <span>Star<span class="max-sm:hidden"> on GitHub</span></span>
+      <span class="tabular-nums opacity-50 empty:hidden" data-star-count
+        >{starCount !== null && formatStarCount(starCount)}</span
+      >
     </a>
     <a
       data-event="sponsor_clicked"
@@ -50,3 +57,15 @@ const buttonClass =
     </a>
   </div>
 </header>
+
+<script>
+  import { fetchStarCount, formatStarCount } from "../../github-stars";
+
+  const starCountLabel = document.querySelector("[data-star-count]");
+
+  fetchStarCount().then((starCount) => {
+    if (starCountLabel && starCount !== null) {
+      starCountLabel.textContent = formatStarCount(starCount);
+    }
+  });
+</script>

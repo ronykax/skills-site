@@ -77,30 +77,19 @@ export function QuestionIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function CheckIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
-      <path
-        d="M3.5 8.5 6.5 11.5 12.5 4.5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-    </svg>
-  );
-}
-
 export function SearchIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
-      <circle cx="7" cy="7" r="4.25" stroke="currentColor" strokeWidth="1.5" />
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 40 40">
       <path
-        d="M10.25 10.25 13.25 13.25"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        d="M8.5,17c0,-4.69 3.80,-8.5 8.5,-8.5c4.69,0 8.5,3.80 8.5,8.5c0,4.69 -3.80,8.5 -8.5,8.5c-4.69,0 -8.5,-3.80 -8.5,-8.5z"
+        fill="currentColor"
+        fillOpacity=".55"
+        fillRule="evenodd"
+      />
+      <path
+        d="M4.5,17c0,-6.90 5.59,-12.5 12.5,-12.5c6.90,0 12.5,5.59 12.5,12.5c0,2.38 -0.66,4.61 -1.82,6.50c0.15,0.10 0.30,0.22 0.44,0.36l7,7c1.17,1.17 1.17,3.07 0,4.24c-1.17,1.17 -3.07,1.17 -4.24,0l-7,-7c-0.13,-0.13 -0.26,-0.28 -0.36,-0.44c-1.89,1.15 -4.12,1.82 -6.50,1.82c-6.90,0 -12.5,-5.59 -12.5,-12.5zM17,8.5c-4.69,0 -8.5,3.80 -8.5,8.5c0,4.69 3.80,8.5 8.5,8.5c4.69,0 8.5,-3.80 8.5,-8.5c0,-4.69 -3.80,-8.5 -8.5,-8.5z"
+        fill="currentColor"
+        fillRule="evenodd"
       />
     </svg>
   );
@@ -108,48 +97,35 @@ export function SearchIcon(props: SVGProps<SVGSVGElement>) {
 
 export function SlidersIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 40 40">
       <path
-        d="M2.75 5H4.5M8 5H13.25M2.75 11H8M11.5 11H13.25"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        d="M2.5,12c0,-1.38 1.11,-2.5 2.5,-2.5h1.13c-0.25,0.78 -0.38,1.62 -0.38,2.5c0,0.87 0.13,1.71 0.38,2.5h-1.13c-1.38,0 -2.5,-1.11 -2.5,-2.5zM21.86,9.5h13.13c1.38,0 2.5,1.11 2.5,2.5c0,1.38 -1.11,2.5 -2.5,2.5h-13.13c0.25,-0.78 0.38,-1.62 0.38,-2.5c0,-0.87 -0.13,-1.71 -0.38,-2.5zM2.5,28c0,-1.38 1.11,-2.5 2.5,-2.5h13.13c-0.25,0.78 -0.38,1.62 -0.38,2.5c0,0.87 0.13,1.71 0.38,2.5h-13.13c-1.38,0 -2.5,-1.11 -2.5,-2.5zM33.86,25.5h1.13c1.38,0 2.5,1.11 2.5,2.5c0,1.38 -1.11,2.5 -2.5,2.5h-1.13c0.25,-0.78 0.38,-1.62 0.38,-2.5c0,-0.87 -0.13,-1.71 -0.38,-2.5z"
+        fill="currentColor"
+        fillOpacity=".55"
+        fillRule="evenodd"
       />
-      <circle
-        cx="6.25"
-        cy="5"
-        r="1.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <circle
-        cx="9.75"
-        cy="11"
-        r="1.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
+      <path
+        d="M8,12c0,-3.31 2.68,-6 6,-6c3.31,0 6,2.68 6,6c0,3.31 -2.68,6 -6,6c-3.31,0 -6,-2.68 -6,-6zM20,28c0,-3.31 2.68,-6 6,-6c3.31,0 6,2.68 6,6c0,3.31 -2.68,6 -6,6c-3.31,0 -6,-2.68 -6,-6z"
+        fill="currentColor"
+        fillRule="evenodd"
       />
     </svg>
   );
 }
 
-export function PencilIcon(props: SVGProps<SVGSVGElement>) {
+export function PenNibIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 40 40">
       <path
-        d="M9.75 4.25 11 3A1.41 1.41 0 0 1 13 5L11.75 6.25 5.5 12.5 2.75 13.25 3.5 10.5Z"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        d="M15,11c-1.38,0 -2.5,-1.11 -2.5,-2.5v-2c0,-1.38 1.11,-2.5 2.5,-2.5h10c1.38,0 2.5,1.11 2.5,2.5v2c0,1.38 -1.11,2.5 -2.5,2.5z"
+        fill="currentColor"
+        fillOpacity=".55"
+        fillRule="evenodd"
       />
       <path
-        d="M9 5 11 7"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
+        d="M30.64,22.15l-9.03,12.18c-0.13,0.18 -0.29,0.33 -0.48,0.46v-9.01c1.09,-0.44 1.87,-1.52 1.87,-2.78c0,-1.65 -1.34,-3 -3,-3c-1.65,0 -3,1.34 -3,3c0,1.25 0.77,2.33 1.87,2.78v9.01c-0.18,-0.12 -0.34,-0.27 -0.48,-0.46l-9.03,-12.18c-0.51,-0.68 -0.52,-1.62 -0.03,-2.33l3.08,-4.45c0.37,-0.53 0.98,-0.86 1.64,-0.86h11.90c0.65,0 1.27,0.32 1.64,0.86l3.08,4.45c0.48,0.70 0.47,1.64 -0.03,2.33z"
+        fill="currentColor"
+        fillRule="evenodd"
       />
     </svg>
   );
@@ -157,24 +133,55 @@ export function PencilIcon(props: SVGProps<SVGSVGElement>) {
 
 export function DocumentIcon(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
-      <rect
-        height="10.5"
-        rx="1.5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-        width="9.5"
-        x="3.25"
-        y="2.75"
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 40 40">
+      <path
+        d="M12.5,36c-3.03,0 -5.5,-2.46 -5.5,-5.5v-21c0,-3.03 2.46,-5.5 5.5,-5.5h15c3.03,0 5.5,2.46 5.5,5.5v21c0,3.03 -2.46,5.5 -5.5,5.5zM12.5,11c-1.10,0 -2,0.89 -2,2c0,1.10 0.89,2 2,2h15.5c1.10,0 2,-0.89 2,-2c0,-1.10 -0.89,-2 -2,-2zM12.5,18c-1.10,0 -2,0.89 -2,2c0,1.10 0.89,2 2,2h15.5c1.10,0 2,-0.89 2,-2c0,-1.10 -0.89,-2 -2,-2zM12.5,25c-1.10,0 -2,0.89 -2,2c0,1.10 0.89,2 2,2h9.5c1.10,0 2,-0.89 2,-2c0,-1.10 -0.89,-2 -2,-2z"
+        fill="currentColor"
+        fillOpacity=".55"
+        fillRule="evenodd"
       />
       <path
-        d="M5.75 6H10.25M5.75 8.5H10.25M5.75 11H8.25"
+        d="M10.5,13c0,-1.10 0.89,-2 2,-2h15.5c1.10,0 2,0.89 2,2c0,1.10 -0.89,2 -2,2h-15.5c-1.10,0 -2,-0.89 -2,-2zM10.5,20c0,-1.10 0.89,-2 2,-2h15.5c1.10,0 2,0.89 2,2c0,1.10 -0.89,2 -2,2h-15.5c-1.10,0 -2,-0.89 -2,-2zM10.5,27c0,-1.10 0.89,-2 2,-2h9.5c1.10,0 2,0.89 2,2c0,1.10 -0.89,2 -2,2h-9.5c-1.10,0 -2,-0.89 -2,-2z"
+        fill="currentColor"
+        fillRule="evenodd"
+      />
+    </svg>
+  );
+}
+
+export function PlusIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <path
+        d="M8 3.25V12.75M3.25 8H12.75"
         stroke="currentColor"
         strokeLinecap="round"
-        strokeLinejoin="round"
         strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function CloseIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <path
+        d="M4.25 4.25 11.75 11.75M11.75 4.25 4.25 11.75"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function CheckBadgeIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
+      <path
+        d="M1,8c0,-3.86 3.13,-7 7,-7c3.86,0 7,3.13 7,7c0,3.86 -3.13,7 -7,7c-3.86,0 -7,-3.13 -7,-7zM5.53,7.56c-0.35,-0.35 -0.92,-0.35 -1.27,0c-0.35,0.35 -0.35,0.92 0,1.27l2.1,2.1c0.17,0.17 0.4,0.26 0.64,0.26c0.24,0 0.47,-0.1 0.64,-0.27l4.1,-4.3c0.34,-0.35 0.32,-0.92 -0.03,-1.27c-0.35,-0.34 -0.92,-0.32 -1.27,0.03l-3.46,3.63z"
+        fill="currentColor"
+        fillRule="evenodd"
       />
     </svg>
   );
