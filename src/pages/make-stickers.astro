@@ -69,7 +69,7 @@ const FAQS = [
 const schema = skillSchema({
   name: "make-stickers",
   description: DESCRIPTION,
-  page: canonicalUrl(Astro.url.pathname, Astro.site),
+  page: canonicalUrl(Astro.url.pathname),
   image: new URL(ogImage.src, Astro.site),
   faqs: FAQS,
 });

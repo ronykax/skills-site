@@ -1,6 +1,7 @@
 ---
 import logoMark from "../../assets/draw-icons/logo.svg";
 import { fetchStarCount, formatStarCount } from "../../github-stars";
+import { SKILLS_ORIGIN } from "../../origins";
 import { REPOSITORY_URL } from "../../seo";
 import { HeartIcon, SlashIcon, StarIcon } from "./icons/ui-icons";
 
@@ -23,7 +24,9 @@ const buttonClass =
       aria-label="Breadcrumb"
       class="flex items-center gap-0 text-[17px] font-semibold tracking-tight whitespace-nowrap"
     >
-      <a class="opacity-45 hover:underline max-sm:hidden" href="/">skills</a>
+      <a class="opacity-45 hover:underline max-sm:hidden" href={SKILLS_ORIGIN}
+        >skills</a
+      >
       <SlashIcon aria-hidden className="size-4 max-sm:hidden" />
       <span aria-current="page">draw-icons</span>
     </nav>

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { publicUrl } from "../origins";
 
 const PAGE_FILE = /^\.\/(?<name>[^/]+)\.astro$/u;
 
@@ -7,9 +8,9 @@ const pagePaths = Object.keys(import.meta.glob("./*.astro"))
   .filter((name) => name && name !== "404")
   .map((name) => (name === "index" ? "/" : `/${name}`));
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = () => {
   const urls = pagePaths
-    .map((path) => `  <url><loc>${new URL(path, site)}</loc></url>`)
+    .map((path) => `  <url><loc>${publicUrl(path)}</loc></url>`)
     .join("\n");
 
   return new Response(

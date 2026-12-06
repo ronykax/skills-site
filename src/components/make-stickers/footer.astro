@@ -1,4 +1,5 @@
 ---
+import { SKILLS_ORIGIN } from "../../origins";
 import { REPOSITORY_URL } from "../../seo";
 import Breadcrumb from "./breadcrumb.astro";
 
@@ -12,7 +13,7 @@ const buttonClass =
   >
     <Breadcrumb logoOnlyOnPhones />
     <nav aria-label="More skills" class="flex items-center gap-2">
-      <a class={buttonClass} href="/">All skills</a>
+      <a class={buttonClass} href={SKILLS_ORIGIN}>All skills</a>
       <a
         class={buttonClass}
         data-event="star_clicked"

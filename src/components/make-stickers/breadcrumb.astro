@@ -1,5 +1,6 @@
 ---
 import logoMark from "../../assets/make-stickers/stickers/frog.svg";
+import { SKILLS_ORIGIN } from "../../origins";
 import { SlashIcon } from "../draw-icons/icons/ui-icons";
 
 interface Props {
@@ -24,7 +25,9 @@ const { logoOnlyOnPhones = false } = Astro.props;
       logoOnlyOnPhones && "max-sm:hidden",
     ]}
   >
-    <a class="opacity-45 hover:underline max-sm:hidden" href="/">skills</a>
+    <a class="opacity-45 hover:underline max-sm:hidden" href={SKILLS_ORIGIN}
+      >skills</a
+    >
     <SlashIcon aria-hidden className="size-4 max-sm:hidden" />
     <span aria-current="page">make-stickers</span>
   </nav>

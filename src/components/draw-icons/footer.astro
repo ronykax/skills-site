@@ -1,4 +1,5 @@
 ---
+import { publicUrl, SKILLS_ORIGIN } from "../../origins";
 import { REPOSITORY_URL } from "../../seo";
 
 const linkClass =
@@ -18,8 +19,10 @@ const linkClass =
     >.
   </p>
   <nav aria-label="More skills" class="flex gap-5 font-medium">
-    <a class={linkClass} href="/">All skills</a>
-    <a class={linkClass} href="/make-stickers">Make stickers</a>
+    <a class={linkClass} href={SKILLS_ORIGIN}>All skills</a>
+    <a class={linkClass} href={publicUrl("/make-stickers").href}
+      >Make stickers</a
+    >
     <a class={linkClass} href={REPOSITORY_URL} rel="noopener" target="_blank"
       >GitHub</a
     >

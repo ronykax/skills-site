@@ -53,7 +53,7 @@ const FAQS = [
 const schema = skillSchema({
   name: "draw-icons",
   description: DESCRIPTION,
-  page: canonicalUrl(Astro.url.pathname, Astro.site),
+  page: canonicalUrl(Astro.url.pathname),
   image: new URL(ogImage.src, Astro.site),
   faqs: FAQS,
 });

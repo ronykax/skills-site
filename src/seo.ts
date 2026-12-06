@@ -1,3 +1,5 @@
+import { publicUrl } from "./origins";
+
 export const SITE_NAME = "Rony Kati's Agent Skills";
 export const REPOSITORY_URL = "https://github.com/ronykax/skills";
 export const INSTALL_COMMAND = "npx skills add ronykax/skills";
@@ -26,8 +28,8 @@ interface SkillPage {
   page: URL;
 }
 
-export function canonicalUrl(pathname: string, site: URL | undefined) {
-  return new URL(pathname.replace(HTML_FILE, ""), site);
+export function canonicalUrl(pathname: string) {
+  return publicUrl(pathname.replace(HTML_FILE, ""));
 }
 
 export function withoutCodeMarks(text: string) {

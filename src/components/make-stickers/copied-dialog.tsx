@@ -3,7 +3,7 @@ import checkSticker from "../../assets/make-stickers/stickers/check.svg";
 import questionMarkSticker from "../../assets/make-stickers/stickers/question-mark.svg";
 import { track } from "../../track";
 import { CloseIcon, PlusIcon } from "./icons";
-import { PROMPT_TEXT_PATH } from "./prompt";
+import { PROMPT_TEXT_URL } from "./prompt";
 
 const SPONSOR_URL = "https://github.com/sponsors/ronykax";
 const REPOSITORY_URL = "https://github.com/ronykax/skills";
@@ -21,7 +21,7 @@ function trackSponsorClick() {
 const promptTextLink = (
   <a
     className="underline decoration-dotted underline-offset-2 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
-    href={PROMPT_TEXT_PATH}
+    href={PROMPT_TEXT_URL}
     rel="noopener"
     target="_blank"
   >
