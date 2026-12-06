@@ -1,18 +1,20 @@
 ---
+import type { ImageMetadata } from "astro";
 import Analytics from "../components/analytics.astro";
 import { canonicalUrl, SITE_NAME } from "../seo";
 
 interface Props {
   description: string;
   favicon?: string;
-  image?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
   schema?: object;
   title: string;
 }
 
-const { title, description, favicon, image, schema } = Astro.props;
+const { title, description, favicon, image, imageAlt, schema } = Astro.props;
 const canonical = canonicalUrl(Astro.url.pathname);
-const imageUrl = image && new URL(image, Astro.site);
+const imageUrl = image && new URL(image.src, Astro.site);
 // JSON.stringify leaves "</script>" intact, which would end the tag early.
 const jsonLd = schema && JSON.stringify(schema).replaceAll("<", "\\u003c");
 ---
@@ -24,10 +26,12 @@ const jsonLd = schema && JSON.stringify(schema).replaceAll("<", "\\u003c");
     <title>{title}</title>
     <meta content={description} name="description">
     <meta content="Rony Kati" name="author">
+    <meta content="max-image-preview:large" name="robots">
     <link href={canonical} rel="canonical">
     {favicon && <link href={favicon} rel="icon">}
     <link href="/sitemap.xml" rel="sitemap" type="application/xml">
     <meta content="website" property="og:type">
+    <meta content="en_US" property="og:locale">
     <meta content={SITE_NAME} property="og:site_name">
     <meta content={canonical} property="og:url">
     <meta content={title} property="og:title">
@@ -36,9 +40,11 @@ const jsonLd = schema && JSON.stringify(schema).replaceAll("<", "\\u003c");
     {imageUrl && (
       <>
         <meta content={imageUrl} property="og:image">
-        <meta content="1200" property="og:image:width">
-        <meta content="630" property="og:image:height">
+        <meta content={image.width} property="og:image:width">
+        <meta content={image.height} property="og:image:height">
+        {imageAlt && <meta content={imageAlt} property="og:image:alt">}
         <meta content="summary_large_image" name="twitter:card">
+        {imageAlt && <meta content={imageAlt} name="twitter:image:alt">}
       </>
     )}
     {jsonLd && <script set:html={jsonLd} type="application/ld+json" />}

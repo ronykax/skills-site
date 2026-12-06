@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import matter from "gray-matter";
+import { publicUrl, SKILLS_ORIGIN } from "./origins";
 
 const REPO = "ronykax/skills";
 // raw.githubusercontent.com caches a branch's files for ~5 minutes, so CI pins the pushed commit.
@@ -13,6 +14,11 @@ const API_HEADERS: HeadersInit = process.env.GITHUB_TOKEN
 interface GitHubEntry {
   name: string;
   type: string;
+}
+
+function canonicalHomepage(homepage: string) {
+  const url = new URL(homepage);
+  return url.origin === SKILLS_ORIGIN ? publicUrl(url.pathname).href : homepage;
 }
 
 async function fetchOk(url: string, headers?: HeadersInit): Promise<Response> {
@@ -41,7 +47,9 @@ async function loadSkills() {
       return {
         id: name,
         ...data,
-        url: data.metadata?.homepage ?? `https://skills.sh/${REPO}/${name}`,
+        url: data.metadata?.homepage
+          ? canonicalHomepage(data.metadata.homepage)
+          : `https://skills.sh/${REPO}/${name}`,
       };
     })
   );

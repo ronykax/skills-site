@@ -10,10 +10,12 @@
     "run_worker_first": [
       "/",
       "/ingest/*",
+      "/llms.txt",
       "/prompt.txt",
       "/make-stickers",
       "/make-stickers/*",
-      "/draw-icons"
+      "/draw-icons",
+      "/draw-icons/*"
     ]
   }
 }
