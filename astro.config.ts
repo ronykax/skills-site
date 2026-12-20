@@ -34,14 +34,6 @@ export default defineConfig({
       subsets: ["latin"],
     },
     {
-      provider: fontProviders.google(),
-      name: "Archivo",
-      cssVariable: "--font-archivo",
-      weights: [900],
-      styles: ["italic"],
-      subsets: ["latin"],
-    },
-    {
       provider: fontProviders.local(),
       name: "Allo",
       cssVariable: "--font-allo",

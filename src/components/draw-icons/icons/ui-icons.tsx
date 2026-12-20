@@ -61,22 +61,6 @@ export function CopyIcon(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-export function QuestionIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 16 16">
-      <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M6.25 6.4a1.8 1.8 0 1 1 2.55 1.64c-.48.22-.8.66-.8 1.2v.16"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.5"
-      />
-      <circle cx="8" cy="11.4" fill="currentColor" r=".9" />
-    </svg>
-  );
-}
-
 export function SearchIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg aria-hidden="true" {...props} fill="none" viewBox="0 0 40 40">
