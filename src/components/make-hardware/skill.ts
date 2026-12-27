@@ -60,7 +60,7 @@ export const MAKE_HARDWARE: Skill = {
   description:
     "make-hardware is a free Agent Skill that has your AI agent design a real electronic device: circuit board, 3D-printed case, firmware, and assembly guide.",
   imageAlt:
-    "A star-shaped virtual pet, a handheld game console, a music player, and a tiny camera in front of the words “Make hardware”.",
+    "An exploded view of a handheld game console, showing its case, screen, and circuit board, above the prompt “/make-hardware a pocket game console” and in front of the words “Make hardware”.",
   requirements: "Node.js 22 or later, Python 3.12 to 3.14, uv, and arduino-cli",
   steps: PHASES.map(({ heading, detail }) => ({
     name: heading,
