@@ -27,7 +27,13 @@ export interface Skill {
   imageAlt: string;
   name: string;
   requirements: string;
+  steps?: Step[];
   title: string;
+}
+
+interface Step {
+  name: string;
+  text: string;
 }
 
 interface Link {
@@ -65,6 +71,7 @@ export function skillSchema(skill: Skill, page: URL, image: URL) {
     breadcrumb: `${page.href}#breadcrumb`,
     software: `${page.href}#software`,
     faq: `${page.href}#faq`,
+    howTo: `${page.href}#how-it-works`,
   };
   const author = { "@id": AUTHOR["@id"] };
   const sourceUrl = skillSourceUrl(skill.name);
@@ -134,7 +141,27 @@ export function skillSchema(skill: Skill, page: URL, image: URL) {
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         author,
         publisher: author,
+        ...(skill.steps && {
+          featureList: skill.steps.map(({ name }) => name),
+        }),
       },
+      ...(skill.steps
+        ? [
+            {
+              "@type": "HowTo",
+              "@id": ids.howTo,
+              name: `How ${skill.name} works`,
+              description: skill.description,
+              isPartOf: { "@id": ids.webpage },
+              step: skill.steps.map(({ name, text }, index) => ({
+                "@type": "HowToStep",
+                position: index + 1,
+                name,
+                text,
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "FAQPage",
         "@id": ids.faq,
@@ -165,6 +192,10 @@ export function skillLlmsTxt(skill: Skill, page: URL, extraLinks: Link[] = []) {
     .map(({ question, answer }) => `### ${question}\n\n${answer}`)
     .join("\n\n");
 
+  const stepLines = skill.steps
+    ?.map(({ name, text }, index) => `${index + 1}. **${name}:** ${text}`)
+    .join("\n");
+
   const linkLines = links
     .map(({ title, url }) => `- [${title}](${url})`)
     .join("\n");
@@ -175,7 +206,7 @@ export function skillLlmsTxt(skill: Skill, page: URL, extraLinks: Link[] = []) {
 > ${skill.description}
 
 Install it in a project with \`${INSTALL_COMMAND} --skill ${skill.name}\`. Run the same command again to update it. It needs ${skill.requirements}. It is made by Rony Kati (ronykax) and licensed under Apache 2.0.
-
+${stepLines ? `\n## How it works\n\n${stepLines}\n` : ""}
 ## FAQ
 
 ${faqLines}

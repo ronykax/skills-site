@@ -1,0 +1,27 @@
+@import "./base.css";
+
+@theme {
+  --color-gum: #ffb2d1;
+  --color-blush: #f98fb6;
+  --color-rose: #f2487a;
+  --color-mint: #75dda2;
+  --color-fern: #2eaf6e;
+  --color-sky: #93ceff;
+  --color-azure: #499cf5;
+  --color-peach: #ffba82;
+  --color-ember: #f97f38;
+  --color-sun: #ffcb2e;
+  --color-honey: #e39f14;
+  --color-lilac: #d0c0ff;
+  --color-iris: #a588f5;
+  --color-soot: #1d1210;
+  --font-sans: var(--font-gabarito), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}

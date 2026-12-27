@@ -15,7 +15,9 @@
       "/make-stickers",
       "/make-stickers/*",
       "/draw-icons",
-      "/draw-icons/*"
+      "/draw-icons/*",
+      "/make-hardware",
+      "/make-hardware/*"
     ]
   }
 }

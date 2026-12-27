@@ -23,10 +23,12 @@
     "posthog-js": "^1.455.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
+    "@types/three": "^0.188.0",
     "ultracite": "^8.3.1",
     "wrangler": "^4.169.0"
   },

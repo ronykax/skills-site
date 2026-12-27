@@ -3,6 +3,7 @@ export const SKILLS_ORIGIN = "https://skills.ronykax.com";
 export const PAGE_ORIGINS: Record<string, string> = {
   "/make-stickers": "https://stickers.ronykax.com",
   "/draw-icons": "https://icons.ronykax.com",
+  "/make-hardware": "https://hardware.ronykax.com",
 };
 
 export function publicUrl(path: string) {

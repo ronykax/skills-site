@@ -1,0 +1,39 @@
+---
+import { publicUrl, SKILLS_ORIGIN } from "../../origins";
+import { REPOSITORY_URL } from "../../seo";
+import { InstallCommand } from "./install-command";
+
+const LINKS = [
+  { label: "All skills", href: SKILLS_ORIGIN },
+  { label: "Draw icons", href: publicUrl("/draw-icons").href },
+  { label: "Make stickers", href: publicUrl("/make-stickers").href },
+  { label: "GitHub", href: REPOSITORY_URL },
+];
+
+const linkClass = "focus-ring hover:underline";
+---
+
+<section
+  class="bg-gum text-soot flex min-h-svh flex-col justify-end"
+  data-scene="outro"
+>
+  <h2 class="sr-only">Install make-hardware</h2>
+  <div class="relative z-20 flex justify-center px-3 pb-16 sm:px-5">
+    <InstallCommand client:visible />
+  </div>
+  <footer
+    class="relative z-20 flex flex-col gap-3 px-3 pb-5 font-bold sm:flex-row sm:justify-between sm:px-5"
+  >
+    <p>
+      Made by{" "}
+      <a class={linkClass} href="https://ronykax.com" rel="author">Rony Kati</a>
+    </p>
+    <nav aria-label="More skills" class="flex flex-wrap gap-x-5 gap-y-1">
+      {LINKS.map(({ label, href }) => (
+        <a class={linkClass} href={href}>
+          {label}
+        </a>
+      ))}
+    </nav>
+  </footer>
+</section>

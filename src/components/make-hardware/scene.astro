@@ -1,0 +1,33 @@
+---
+import type { SceneName } from "./stage/poses";
+
+interface Props {
+  class: string;
+  id?: string;
+  name: SceneName;
+}
+
+const { name, id, class: className } = Astro.props;
+---
+
+<section
+  data-scene={name}
+  id={id}
+  class:list={[
+    "grid h-[150svh] grid-cols-1 *:col-start-1 *:row-start-1",
+    className,
+  ]}
+>
+  <div class="sticky top-0 z-0 h-svh p-3 pb-44 sm:p-5 sm:pb-32">
+    <slot name="word" />
+  </div>
+  <div
+    class="pointer-events-none sticky top-0 z-20 flex h-svh flex-col justify-end p-3 *:pointer-events-auto sm:p-5"
+  >
+    <div
+      class="flex min-h-38 flex-col justify-center gap-4 sm:min-h-22 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
+    >
+      <slot />
+    </div>
+  </div>
+</section>

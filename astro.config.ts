@@ -34,6 +34,13 @@ export default defineConfig({
       subsets: ["latin"],
     },
     {
+      provider: fontProviders.google(),
+      name: "Gabarito",
+      cssVariable: "--font-gabarito",
+      weights: ["400 900"],
+      subsets: ["latin"],
+    },
+    {
       provider: fontProviders.local(),
       name: "Allo",
       cssVariable: "--font-allo",

@@ -1,0 +1,22 @@
+---
+import type { GiantWordName } from "./giant-words";
+import { GIANT_WORDS } from "./giant-words";
+
+interface Props {
+  class?: string;
+  word: GiantWordName;
+}
+
+const { word, class: className } = Astro.props;
+const { width, height, path } = GIANT_WORDS[word];
+---
+
+<svg
+  aria-hidden="true"
+  fill="currentColor"
+  preserveAspectRatio="none"
+  viewBox={`0 0 ${width} ${height}`}
+  class:list={["block w-full", className]}
+>
+  <path d={path} />
+</svg>
