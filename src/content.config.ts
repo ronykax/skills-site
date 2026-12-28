@@ -47,6 +47,8 @@ async function loadSkills() {
       return {
         id: name,
         ...data,
+        shortDescription:
+          data.metadata?.["short-description"] ?? data.description,
         url: data.metadata?.homepage
           ? canonicalHomepage(data.metadata.homepage)
           : `https://skills.sh/${REPO}/${name}`,
@@ -60,6 +62,7 @@ const skills = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string(),
+    shortDescription: z.string(),
     url: z.url(),
   }),
 });

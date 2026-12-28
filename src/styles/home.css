@@ -1,11 +1,11 @@
 @import "./base.css";
 
 @theme {
-  --color-background: #fafafa;
+  --color-background: #ffffff;
   --color-foreground: #171717;
   --color-muted: #6b6b6b;
   --color-border: #e5e5e5;
-  --color-hover: #f0f0f0;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
 }
 
 @layer base {
@@ -19,11 +19,11 @@
       --color-foreground: #ededed;
       --color-muted: #9a9a9a;
       --color-border: #262626;
-      --color-hover: #1a1a1a;
     }
   }
 
   body {
+    -webkit-font-smoothing: antialiased;
     color: var(--color-foreground);
     background-color: var(--color-background);
   }
