@@ -30,7 +30,7 @@ const schema = homeSchema(Astro.site as URL);
       {skills.map(({ data }) => (
         <li>
           <a
-            class="group focus-visible:outline-foreground block py-4 text-sm/6 focus-visible:outline-2"
+            class="group focus-visible:outline-foreground grid gap-x-4 py-4 text-sm/6 focus-visible:outline-2 sm:grid-cols-[9rem_1fr]"
             data-astro-prefetch
             href={data.url}
           >
